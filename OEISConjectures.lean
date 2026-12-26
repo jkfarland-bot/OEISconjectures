@@ -3,9 +3,13 @@ import OEISConjectures.A062854
 import OEISConjectures.A074766
 import OEISConjectures.A077510
 import OEISConjectures.A127925
+import OEISConjectures.A248183
+import OEISConjectures.A248186
+import OEISConjectures.A257007
 import OEISConjectures.A269043
 import OEISConjectures.A270361
 import OEISConjectures.A274010
+import OEISConjectures.A288966
 import OEISConjectures.A343974
 import OEISConjectures.A379288
 import OEISConjectures.A394399
