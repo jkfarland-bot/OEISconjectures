@@ -37,7 +37,7 @@ OEIS A288966 is the number of iterations that the ``HyperbolaTiles'' algorithm, 
 \section{Introduction}
 OEIS A288966~\cite{A288966} is the number of iterations of the loop in the ``HyperbolaTiles'' program of the entry, which factors $n$ by walking along the hyperbola $xy=n$. The entry records the conjecture (R.~Oudra, 2024)
 \begin{conjecture} $a(n)=n+A020639(n)-A032742(n)-1$ for $n>1$, \end{conjecture}
-where $A020639(n)=\lpf(n)$ is the least prime factor of $n$ and $A032742(n)=n/\lpf(n)$ is its largest proper divisor.
+where A020639~\cite{A020639}$(n)=\lpf(n)$ is the least prime factor of $n$ and A032742~\cite{A032742}$(n)=n/\lpf(n)$ is its largest proper divisor.
 
 The program keeps integers $i,x,y,p,q$, starts from $i=x=y=p=0$, $q=n$, and in each iteration updates them by fixed rules until a stopping condition holds; $i$ counts the iterations. We transcribe the loop line by line as a function \texttt{loop} with an explicit fuel bound, and let $\mathrm{tiles}(n)$ be its iteration count from the start state (or ``none'' if the fuel runs out).
 \begin{theorem}\label{thm:main} For $n\ge2$, the loop terminates and $\mathrm{tiles}(n)=n+\lpf(n)-n/\lpf(n)-1$. \end{theorem}
@@ -49,27 +49,26 @@ So each iteration does one of three things, according to the sign of $y$: if $(p
 
 \emph{The walk stays above the hyperbola.} The walk preserves $(p+1)(q+1)>n$. Moreover $p$ is raised from $p$ to $p+1$ only when $(p+1)q<n<(p+1)(q+1)$, and then $p+1\nmid n$, because $n/(p+1)$ would lie strictly between $q$ and $q+1$. By induction, when the walk reaches a state with first coordinate $p$, no $d\in[2,p]$ divides $n$.
 
-\emph{Stopping point.} The walk stops at the first state with $(p+1)q=n$. By the previous paragraph, $p+1$ is then the least divisor of $n$ greater than $1$, i.e.\ $p+1=\lpf(n)$ and $q=n/\lpf(n)$. Conversely, the walk cannot pass $p+1=\lpf(n)$ without stopping: when $p+1=\lpf(n)$, $q$ decreases until $(p+1)q\le n$, and the first such $q$ is $n/\lpf(n)$.
+\emph{Stopping point.} The walk stops at the first state with $(p+1)q=n$. By the previous paragraph, $p+1$ is then the least divisor of $n$ greater than $1$, i.e.\ $p+1=\lpf(n)$ and $q=n/\lpf(n)$. Conversely, the walk cannot pass $p+1=\lpf(n)$ without stopping: when $p+1=\lpf(n)$ is reached we have $(p+1)(q+1)>n$, so $q\ge n/\lpf(n)$; then $q$ decreases until $(p+1)q\le n$, and the first such $q$ is $n/\lpf(n)$, where the walk stops.
 
 \emph{Counting.} The iterations are: the first one; $\lpf(n)-2$ iterations that raise $p$ from $1$ to $\lpf(n)-1$; $n-1-n/\lpf(n)$ iterations that lower $q$ from $n-1$ to $n/\lpf(n)$; and the final, stopping iteration. In total
-\[ 1+(\lpf(n)-2)+\bigl(n-1-n/\lpf(n)\bigr)+1=n+\lpf(n)-n/\lpf(n)-1. \]
-The precise bookkeeping of the first and last iterations is carried out in the formal proof, which works with the transcription of the Java code itself. \qed
+\[ 1+(\lpf(n)-2)+\bigl(n-1-n/\lpf(n)\bigr)+1=n+\lpf(n)-n/\lpf(n)-1. \] \qed
 
 \section{Formal verification}\label{sec:lean}
 The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A288966.lean}. The main theorem is \texttt{A288966.tiles\_eq}: for $n\ge2$, \texttt{tiles n = some (n + n.minFac - n / n.minFac - 1)}. A data check against the first terms of the entry is also included (by \texttt{decide +kernel}).
 
-The proof uses no hypotheses beyond the Lean kernel and the standard axioms.
+The formal proof uses no hypotheses.
 
 \noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
 
 \section*{Statement on the use of AI}
-The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step, except the finite computations evaluated by \texttt{native\_decide} that are listed there, which rely on Lean's compiler.
 
 \begin{thebibliography}{99}
-\bibitem{A288966} OEIS Foundation Inc., Entry A288966, \emph{Number of iterations of the HyperbolaTiles algorithm to factorize n}, \url{https://oeis.org/A288966}.
-\bibitem{A020639} OEIS Foundation Inc., Entry A020639, \emph{Least prime dividing n}, \url{https://oeis.org/A020639}.
-\bibitem{A032742} OEIS Foundation Inc., Entry A032742, \emph{Largest proper divisor of n}, \url{https://oeis.org/A032742}.
+\bibitem{A288966} OEIS Foundation Inc., Entry A288966, \emph{a(n) = the number of iterations the ``HyperbolaTiles'' algorithm takes to factorize n.}, \url{https://oeis.org/A288966}.
+\bibitem{A020639} OEIS Foundation Inc., Entry A020639, \emph{Lpf(n): least prime dividing n (when n > 1); a(1) = 1. Or, smallest prime factor of n, or smallest prime divisor of n.}, \url{https://oeis.org/A020639}.
+\bibitem{A032742} OEIS Foundation Inc., Entry A032742, \emph{a(1) = 1; for n > 1, a(n) = largest proper divisor of n (that is, for n>1, maximum divisor d of n in range 1 <= d < n).}, \url{https://oeis.org/A032742}.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
 \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.

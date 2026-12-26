@@ -23,7 +23,7 @@ gives `f(k-1) = π(2k-1) - 2π(k) ≤ 0` (and `< 0` for primes `k ≥ 3`).
   conversely `f(m) ≥ 0` gives an index failure with `i = j - π(k-m)` (the case `π(k-m) = 0` is
   `m = k - 1`, excluded by `f(k-1) < 0`).
 
-Trust base: standard axioms, one `native_decide` (`small_ok`, the range `k < 599`), hypotheses
+Trust base: standard axioms, two `native_decide` checks (`small_ok1`, `small_ok2`, the range `k < 599`), hypotheses
 `DusartPiLower`, `DusartPiUpper`.
 
 Source: project notes `sticks_run/novel/round2_proofs/THREE_PROOFS_v2.md`, section 1 (12 Dec 2026).

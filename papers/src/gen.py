@@ -32,10 +32,18 @@ COMMON_REFS = r"""
 """
 def lean_section(p):
     hyps = p.get("hyps", "")
-    hyptext = (r"""
-The proof uses the following published estimate""" + ("s" if p.get("hyps_plural") else "") + r""", stated in Lean as named hypotheses of type \texttt{Prop} (never as axioms), so that every theorem that relies on them carries them as explicit assumptions:
-""" + hyps) if hyps else r"""
-The proof uses no hypotheses beyond the Lean kernel and the standard axioms."""
+    word = p.get("hypword", "published estimate")
+    if hyps and p.get("hyps_plural"):
+        hyptext = (r"""
+The proof uses the following """ + word + r"""s. They are stated in Lean as named hypotheses of type \texttt{Prop}, never as axioms, so every theorem that relies on them carries them as explicit assumptions.
+""" + hyps)
+    elif hyps:
+        hyptext = (r"""
+The proof uses the following """ + word + r""". It is stated in Lean as a named hypothesis of type \texttt{Prop}, never as an axiom, so every theorem that relies on it carries it as an explicit assumption.
+""" + hyps)
+    else:
+        hyptext = r"""
+The formal proof uses no hypotheses."""
     return r"""
 \section{Formal verification}
 The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/""" + p["file"] + r""".lean}. The main theorem""" + ("s are" if p.get("thms_plural") else " is") + r""" """ + p["thms"] + r""".
@@ -44,7 +52,19 @@ The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite
 \noindent\emph{Trust base.} """ + p["trust"] + r"""
 The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
 """
+import re as _re
+def _autocite(body, refs):
+    for a in _re.findall(r"\\bibitem\{(A\d{6})\}", refs):
+        if _re.search(r"\\cite\{[^}]*" + a, body):
+            continue
+        for m in _re.finditer(r"(?<![\w{])" + a + r"(?![\d}~])", body):
+            pre = body[:m.start()]
+            if pre.count("$") % 2 == 0 and pre.count(r"\[") == pre.count(r"\]"):
+                body = body[:m.end()] + r"~\cite{" + a + "}" + body[m.end():]
+                break
+    return body
 def render(p):
+    p = dict(p); p["body"] = _autocite(p["body"], p.get("refs", ""))
     s = PRE + r"""
 \title[""" + "OEIS " + p["name"].replace("_", " and ") + r"""]{""" + p["title"] + r"""}
 \author{Joseph S. Farland}
@@ -60,7 +80,7 @@ def render(p):
 \maketitle
 """ + p["body"] + lean_section(p) + r"""
 \section*{Statement on the use of AI}
-The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step, except the finite computations evaluated by \texttt{native\_decide} that are listed there, which rely on Lean's compiler.
 
 \begin{thebibliography}{99}
 """ + p.get("refs", "") + COMMON_REFS + r"""

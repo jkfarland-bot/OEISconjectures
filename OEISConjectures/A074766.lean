@@ -3,7 +3,7 @@ import OEISConjectures.Primes
 /-!
 # OEIS A074766: `prime(2n) - 2 prime(n) < 2n`
 
-A074766 is `a(n) = prime(2n) - 2 prime(n) - n`. The entry records the conjecture (J. Sand, 2002)
+A074766 is `a(n) = prime(2n) - 2 prime(n) - n`. The entry records the conjecture (W. D. Sand, 2002)
 
 > `p(2n) - 2 p(n) < 2n` for all `n`.
 

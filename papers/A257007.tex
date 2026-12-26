@@ -39,7 +39,7 @@ A binary quadratic form $Ax^2+Bxy+Cy^2$ with discriminant $D=B^2-4AC$ is \emph{Z
 \[ F(n^2-4)=\frac12\sum_{k=1}^{n-1}\tau\bigl(k(n-k)-1\bigr),\qquad F(n^2+4)=\frac12\sum_{k=0}^{n}\tau\bigl(k(n-k)+1\bigr). \]
 \begin{theorem}\label{thm:main} For $n\ge1$ and $s=\pm1$,
 \[ 2F(n^2-4s)=\sum_{\substack{0\le k\le n\\ k(n-k)-s\ge1}}\tau\bigl(k(n-k)-s\bigr). \]
-For $s=1$ the sum runs over $1\le k\le n-1$ and for $s=-1$ over $0\le k\le n$, which gives both conjectures. \end{theorem}
+For $s=1$ the sum runs over $1\le k\le n-1$ and for $s=-1$ over $0\le k\le n$, which gives both conjectures, with the convention $\tau(0)=0$ for the term $k=1$ at $n=2$ (the convention of Lean's \texttt{Nat.divisors}). \end{theorem}
 
 \section{Proof}
 Fix $s\in\{1,-1\}$ and $D=n^2-4s$. Let $\mathcal M$ be the set of integer matrices $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ with
@@ -57,17 +57,17 @@ are mutually inverse bijections between Zagier-reduced forms of discriminant $D$
 \section{Formal verification}\label{sec:lean}
 The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A257007.lean}. The main theorems are \texttt{A257007.a257007} and \texttt{A257007.a257008}, stating $2\cdot\#\mathrm{forms}(n^2\mp4)$ equals the respective divisor sum for $n\ge1$.
 
-The proof uses no hypotheses beyond the Lean kernel and the standard axioms.
+The formal proof uses no hypotheses.
 
 \noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
 
 \section*{Statement on the use of AI}
-The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step, except the finite computations evaluated by \texttt{native\_decide} that are listed there, which rely on Lean's compiler.
 
 \begin{thebibliography}{99}
-\bibitem{A257007} OEIS Foundation Inc., Entry A257007, \emph{Number of Zagier-reduced binary quadratic forms of discriminant n\textasciicircum{}2-4}, \url{https://oeis.org/A257007}.
-\bibitem{A257008} OEIS Foundation Inc., Entry A257008, \emph{Number of Zagier-reduced binary quadratic forms of discriminant n\textasciicircum{}2+4}, \url{https://oeis.org/A257008}.
+\bibitem{A257007} OEIS Foundation Inc., Entry A257007, \emph{Number of Zagier-reduced binary quadratic forms of discriminant n\textasciicircum{}2-4.}, \url{https://oeis.org/A257007}.
+\bibitem{A257008} OEIS Foundation Inc., Entry A257008, \emph{Number of Zagier-reduced binary quadratic forms of discriminant n\textasciicircum{}2 + 4.}, \url{https://oeis.org/A257008}.
 \bibitem{Zagier} D.~Zagier, \emph{Zetafunktionen und quadratische K\"orper}, Springer, Berlin, 1981.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.

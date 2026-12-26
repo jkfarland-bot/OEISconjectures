@@ -30,12 +30,12 @@
 \keywords{primes, sums of two squares, OEIS, Lean, formal verification}
 \begin{document}
 \begin{abstract}
-OEIS A270361 lists the odd primes $p$ for which some odd prime $q<p$ makes $pq-1$ a perfect square. A conjecture recorded in the entry (2016) states that for each odd prime $p$ there is at most one such $q$. We give a short proof and a Lean~4 formalization.
+OEIS A270361 lists the odd primes $p$ for which some odd prime $q<p$ makes $pq-1$ a perfect square. A conjecture recorded in the entry (R.~R.~Forberg, 2016) states that for each odd prime $p$ there is at most one such $q$. We give a short proof and a Lean~4 formalization.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
-OEIS A270361~\cite{A270361} lists the odd primes $p$ such that $pq-1$ is a square for some odd prime $q<p$. The entry records the following conjecture (2016).
+OEIS A270361~\cite{A270361} lists the odd primes $p$ such that $pq-1$ is a square for some odd prime $q<p$. The entry (R.~R.~Forberg, 2016) records the following conjecture.
 \begin{conjecture} For any odd prime $p$ there is at most one odd prime $q<p$ such that $pq-1$ is a square. \end{conjecture}
 \begin{theorem}\label{thm:main} Let $p$ be an odd prime. If $q_1,q_2<p$ are odd primes and $pq_1-1$, $pq_2-1$ are squares, then $q_1=q_2$. \end{theorem}
 
@@ -43,21 +43,21 @@ OEIS A270361~\cite{A270361} lists the odd primes $p$ such that $pq-1$ is a squar
 Write $pq_i=x_i^2+1$ with $x_i\ge0$. Since $pq_i$ is odd, $x_i$ is even. Since $x_i^2<pq_i<p^2$, we have $0\le x_i<p$. Now
 \[ p\mid (x_1^2+1)-(x_2^2+1)=(x_1-x_2)(x_1+x_2). \]
 Suppose $x_1\ne x_2$. Then $0<|x_1-x_2|<p$, so $p\nmid x_1-x_2$, and $p\mid x_1+x_2$. But $x_1+x_2$ is even, positive, and less than $2p$; the only multiple of $p$ in $(0,2p)$ is $p$ itself, which is odd. This is a contradiction. Hence $x_1=x_2$ and $q_1=(x_1^2+1)/p=q_2$. \qed
-\begin{remark} The proof only uses that $p$ is odd and that $q_1,q_2<p$ are odd; primality of $q_i$ plays no role, and primality of $p$ is used only to split the product $(x_1-x_2)(x_1+x_2)$. \end{remark}
+\begin{remark} The proof uses only that $p$ is an odd prime and that $q_1,q_2<p$ are odd; primality of the $q_i$ plays no role. Primality of $p$ is used only to split the product $(x_1-x_2)(x_1+x_2)$. \end{remark}
 
 \section{Formal verification}\label{sec:lean}
 The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A270361.lean}. The main theorem is \texttt{A270361.unique\_q}.
 
-The proof uses no hypotheses beyond the Lean kernel and the standard axioms.
+The formal proof uses no hypotheses.
 
 \noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
 
 \section*{Statement on the use of AI}
-The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step, except the finite computations evaluated by \texttt{native\_decide} that are listed there, which rely on Lean's compiler.
 
 \begin{thebibliography}{99}
-\bibitem{A270361} OEIS Foundation Inc., Entry A270361, \emph{Odd primes p such that p q - 1 is a square for some odd prime q < p}, \url{https://oeis.org/A270361}.
+\bibitem{A270361} OEIS Foundation Inc., Entry A270361, \emph{Odd primes p for which there exists an odd prime q < p such that p*q - 1 is a square.}, \url{https://oeis.org/A270361}.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
 \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.

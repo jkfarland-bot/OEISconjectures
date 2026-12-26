@@ -21,7 +21,7 @@
 \newcommand{\R}{\mathbb{R}}
 \setlength{\emergencystretch}{3em}
 
-\title[OEIS A343974]{Disjoint Goldbach prime sets for $k$ and $k+2$: one inclusion of Pfoertner's description of OEIS A343974}
+\title[OEIS A343974]{Disjoint Goldbach prime sets for $k$ and $k+2$: one inclusion of the conjectured description of OEIS A343974}
 \author{Joseph S. Farland}
 \address{Independent researcher}
 \urladdr{https://orcid.org/0009-0007-6809-804X}
@@ -30,40 +30,40 @@
 \keywords{Goldbach representations, congruences, OEIS, Lean, formal verification}
 \begin{document}
 \begin{abstract}
-OEIS A343974 lists the even $k$ such that no prime occurs both in a representation of $k$ and in a representation of $k+2$ as a sum of two odd primes. H.~Pfoertner (2021) conjectured that the terms are exactly the $k\equiv2\pmod 6$ with $k-3$ not prime. We prove one of the two inclusions: every $k\equiv2\pmod6$ with $k-3$ not prime is a term. The proof is a mod-3 argument and is formalized in Lean~4. The other inclusion remains open.
+OEIS A343974 lists the even $k$ such that no prime occurs both in a representation of $k$ and in a representation of $k+2$ as a sum of two odd primes. The entry conjectures that the terms are exactly the $k\equiv2\pmod 6$ with $k-3$ not prime (an unsigned comment in the entry of G.~Kalogeropoulos, 2021; H.~Pfoertner gave the equivalent formula $a(n)=6\,\mathrm{A046953}(n)+2$). We prove one of the two inclusions: every $k\equiv2\pmod6$ with $k-3$ not prime is a term. The proof is a mod-3 argument and is formalized in Lean~4. We also note that no $k\equiv 2\pmod 6$, $k\ge8$, with $k-3$ prime is a term. What remains open is exactly that no term is $\equiv 0$ or $4\pmod 6$.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
-For even $k$ let $G(k)$ be the set of primes $s$ such that $s$ and $k-s$ are both odd primes. OEIS A343974~\cite{A343974} lists the even $k$ with $G(k)\cap G(k+2)=\emptyset$. The entry records the conjectures (H.~Pfoertner, 2021) that $a(n)\equiv2\pmod6$ with $a(n)-3$ not prime, and that $a(n)=6\,b(n)+2$ where $b$ is A046953 (the $m$ with $6m-1$ composite). Together they say:
+For even $k$ let $G(k)$ be the set of primes $s$ such that $s$ and $k-s$ are both odd primes. OEIS A343974~\cite{A343974} (G.~Kalogeropoulos, 2021) lists the even $k$ with $G(k)\cap G(k+2)=\emptyset$; its data begin at $38$, so the degenerate values $k=0,2,4$, for which $G(k)=\emptyset$, are not counted. The entry records, as an unsigned comment, the conjecture that $a(n)\equiv2\pmod6$ with $a(n)-3$ not prime; H.~Pfoertner (2021) added the conjectured formula $a(n)=6\,b(n)+2$, where $b$ is A046953~\cite{A046953} (the $m$ with $6m-1$ composite). Together they say:
 \begin{conjecture} A343974 is the set of $k\equiv 2\pmod 6$, $k\ge8$, such that $k-3$ is not prime. \end{conjecture}
-We prove one inclusion.
+We prove one inclusion, which is not the one the entry calls a conjecture in words: the entry's comment says that every term has the stated form, and that direction stays open.
 \begin{theorem}\label{thm:main} If $k\equiv2\pmod6$ and $k-3$ is not prime, then $G(k)\cap G(k+2)=\emptyset$, so $k$ is in A343974. \end{theorem}
-For $k=2$ both sets are empty, a degenerate case; for $k=8,14,\dots,32$ the number $k-3$ is prime, so the first nontrivial instance is $k=38$. The converse inclusion, that every term is $\equiv2\pmod 6$ with $k-3$ composite, is not proved here. It would require showing that $G(k)\cap G(k+2)\neq\emptyset$ for all other even $k$, a statement of Goldbach type.
+(The theorem holds for $k=2$ in the literal sense, both sets being empty.) For $k=8,14,\dots,32$ the number $k-3$ is prime, so the first instance is $k=38$, the first term of the sequence. The converse inclusion, that every term is $\equiv2\pmod 6$ with $k-3$ composite, is not proved here. Its open part (see the remark below) is that $G(k)\cap G(k+2)\neq\emptyset$ for every even $k\ge6$ with $k\equiv0$ or $4\pmod6$, a statement of Goldbach type.
 
 \section{Proof}
-Suppose $s\in G(k)\cap G(k+2)$. Then $s$, $k-s$ and $k+2-s$ are all prime. Modulo $3$, with $k\equiv2$, these three numbers are $s$, $2-s$, $1-s$, which are three distinct residues (their pairwise differences are $1$, $2$ and $1$ times a unit), so one of them is $\equiv0\pmod3$ and hence equals $3$.
+Suppose $s\in G(k)\cap G(k+2)$. Then $s$, $k-s$ and $k+2-s$ are all prime. Modulo $3$, with $k\equiv2$, these three numbers are $s$, $2-s$ and $1-s$. One of them is $\equiv0\pmod 3$: $s$ itself if $s\equiv0$, $1-s$ if $s\equiv1$, and $2-s$ if $s\equiv2$. A prime divisible by $3$ equals $3$.
 \begin{itemize}
 \item If $s=3$ or $k-s=3$, then $k-3$ is prime ($k-3=k-s$ or $k-3=s$), contrary to assumption.
 \item If $k+2-s=3$, then $k-s=1$, which is not prime.
 \end{itemize}
 So no such $s$ exists. \qed
-\begin{remark} The same argument shows that for $k\equiv2\pmod6$ the only possible common prime is $3$ or $k-3$, so A343974 contains every such $k$ for which $k-3$ is composite. The conjecture's other half asks the opposite for $k\equiv 0,4\pmod 6$, where the mod-3 obstruction disappears. \end{remark}
+\begin{remark} The argument shows that for $k\equiv2\pmod6$ the only possible common prime is $s=3$ or $s=k-3$. Conversely, if $k\equiv 2\pmod 6$, $k\ge8$, and $k-3$ is prime, then $s=k-3$ is a common prime, since $k-s=3$ and $(k+2)-s=5$ are prime; so $k$ is not a term. (This easy direction is not formalized.) Hence, for $k\equiv2\pmod6$ and $k\ge8$, $k$ is a term if and only if $k-3$ is not prime. The remaining part of the conjecture is that no even $k\ge6$ with $k\equiv 0$ or $4\pmod 6$ is a term. There the mod-3 obstruction disappears. \end{remark}
 
 \section{Formal verification}\label{sec:lean}
-The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A343974.lean}. The main theorem is \texttt{A343974.mem\_of\_mod\_six}.
+The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A343974.lean}. The main theorem is \texttt{A343974.mem\_of\_mod\_six}. The underlying mod-3 lemma (a common prime must be $3$ or $k-3$) also appears in the repository \texttt{GoldbachObservations}, file \texttt{Lattice.lean}.
 
-The proof uses no hypotheses beyond the Lean kernel and the standard axioms.
+The formal proof uses no hypotheses.
 
-\noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The same theorem also appears in the repository \texttt{GoldbachObservations} (file \texttt{Lattice.lean}).
+\noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
 
 \section*{Statement on the use of AI}
-The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step, except the finite computations evaluated by \texttt{native\_decide} that are listed there, which rely on Lean's compiler.
 
 \begin{thebibliography}{99}
-\bibitem{A343974} OEIS Foundation Inc., Entry A343974, \emph{Numbers k such that the sets of primes in the Goldbach partitions of k and k+2 are disjoint}, \url{https://oeis.org/A343974}.
-\bibitem{A046953} OEIS Foundation Inc., Entry A046953, \emph{Numbers m such that 6m-1 is composite}, \url{https://oeis.org/A046953}.
+\bibitem{A343974} OEIS Foundation Inc., Entry A343974, \emph{Even numbers k such that the two sets of primes in the Goldbach representation of k and k+2 as the sum of two odd primes do not intersect.}, \url{https://oeis.org/A343974}.
+\bibitem{A046953} OEIS Foundation Inc., Entry A046953, \emph{Numbers k such that 6*k - 1 is composite.}, \url{https://oeis.org/A046953}.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
 \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.

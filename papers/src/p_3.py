@@ -20,7 +20,7 @@ Both entries record a conjecture of C.~Tooth (March 2025): $a_i(n)$ has average 
 \end{theorem}
 So $k_1=\pi^2/6=1.6449\ldots$ and $k_2=\zeta(3)=1.2020\ldots$, consistent with the numerical values in the entries.
 \begin{hypothesis}[prime number theorem, prime-sum form]\label{hyp:PNT} $S(x)=\sum_{p\le x}p$ satisfies $S(x)\sim x^2/(2\log x)$ as $x\to\infty$. \end{hypothesis}
-This follows from the prime number theorem by partial summation; it is kept as a named hypothesis only because the prime number theorem is not available in the version of Mathlib used.
+This follows from the prime number theorem by partial summation. The pinned Mathlib contains the prime number theorem (as $\theta(x)\sim x$ and $\pi(x)\sim x/\log x$), but the partial-summation step to the prime-sum form has not yet been formalized, so the prime-sum form is kept as a named hypothesis.
 
 \section{Proof}
 Write $d=d(n)$ and $e=e(n)$.
@@ -30,17 +30,17 @@ Write $d=d(n)$ and $e=e(n)$.
 
 \emph{First case.} If $e=p$ is a prime with $p>d$, put $c=d$. Then $n=cp$ with $c<p$, and conversely every such product has $d(n)=c$, $e(n)=p$. Here $a_1(n)=p-c$ and $a_2(n)=\lceil p/c\rceil$. Hence, up to the negligible part,
 \[ \sum_{n\le N}a_1(n)\approx\sum_{c\ge1}\ \sum_{c<p\le N/c}(p-c),\qquad \sum_{n\le N}a_2(n)\approx\sum_{c\ge1}\ \sum_{c<p\le N/c}\Bigl\lceil\frac pc\Bigr\rceil. \]
-The terms $-c$ and the rounding $\lceil p/c\rceil-p/c\in[0,1)$ contribute $O\bigl(\sum_{c\le\sqrt N}c\,\pi(N/c)\bigr)=O(N^{3/2})$ and $O(N\log N)$ respectively. The main terms are $\sum_c c^{-\beta}S(N/c)$ with $\beta=0$ and $\beta=1$ (the lower limit $p>c$ removes $O(c^2)$, which sums to $O(N^{3/2})$).
+Since $c<p\le N/c$, only $c<\sqrt N$ occur. The terms $-c$ and the rounding $\lceil p/c\rceil-p/c\in[0,1)$ contribute $O\bigl(\sum_{c<\sqrt N}c\,\pi(N/c)\bigr)=O(N^{3/2})$ and $O(N\log N)$ respectively. The main terms are $\sum_{c<\sqrt N} c^{-\beta}S(N/c)$ with $\beta=0$ and $\beta=1$ (the lower limit $p>c$ removes $O(c^2)$ for each $c$, which sums to $O(N^{3/2})$).
 
-\emph{Summation over $c$.} Fix $C$. For each $c\le C$, Hypothesis~\ref{hyp:PNT} gives $S(N/c)\sim (N/c)^2/(2\log N)$, since $\log(N/c)\sim\log N$. So $\sum_{c\le C}c^{-\beta}S(N/c)\sim\bigl(\sum_{c\le C}c^{-2-\beta}\bigr)N^2/(2\log N)$. For the tail, $S(N/c)\ll (N/c)^2/\log(N/c)$, and splitting at $c=\sqrt N$ (where $\log(N/c)\ge\frac12\log N$; beyond it $S(N/c)\le (N/c)^2$ and $c\le\sqrt{N}$ is needed for $p>c$ to be possible) one gets $\sum_{c>C}c^{-\beta}S(N/c)\ll C^{-1}N^2/\log N$. Letting $N\to\infty$ and then $C\to\infty$ gives the constants $\sum_c c^{-2}=\zeta(2)$ and $\sum_c c^{-3}=\zeta(3)$. \qed
+\emph{Summation over $c$.} Fix $C$. For each $c\le C$, Hypothesis~\ref{hyp:PNT} gives $S(N/c)\sim (N/c)^2/(2\log N)$, since $\log(N/c)\sim\log N$. So $\sum_{c\le C}c^{-\beta}S(N/c)\sim\bigl(\sum_{c\le C}c^{-2-\beta}\bigr)N^2/(2\log N)$. For the tail $C<c<\sqrt N$ we have $N/c>\sqrt N$, so Hypothesis~\ref{hyp:PNT} gives $S(N/c)\ll (N/c)^2/\log(N/c)\le 2(N/c)^2/\log N$ uniformly, and therefore $\sum_{C<c<\sqrt N}c^{-\beta}S(N/c)\ll C^{-1}N^2/\log N$. Letting $N\to\infty$ and then $C\to\infty$ gives the constants $\sum_c c^{-2}=\zeta(2)$ and $\sum_c c^{-3}=\zeta(3)$. \qed
 
-\begin{remark} The same method gives, for any function $g$ with $g(n)=\phi(d(n),e(n))$ homogeneous of degree one in $e$, an average order $\bigl(\sum_c \phi(c,1)c^{-2}\bigr)n/\log n$. The proof shows that the dominant $n$ are those of the form $cp$ with $c$ bounded and $p$ prime. \end{remark}
+\begin{remark} The proof shows that the dominant $n$ are those of the form $cp$ with $c$ bounded and $p$ prime. The same argument applies to $g(n)=e(n)\,\psi(d(n))$ for any bounded $\psi\ge0$, giving average order $\bigl(\sum_c\psi(c)c^{-2}\bigr)\,n/\log n$; $a_1$ and $a_2$ are of this form up to lower-order terms, with $\psi(c)=1$ and $\psi(c)=1/c$. This general form is not formalized. \end{remark}
 """,
  thms_plural=True,
- thms=r"\texttt{a056737\_average} (limit $\pi^2/6$) and \texttt{a382485\_average} (limit $\sum_{c\ge1}c^{-3}$, identified with $\zeta(3)$ by \texttt{tsum\_eq\_zeta\_three}), both in namespace \texttt{A056737}; the dichotomy is \texttt{dichotomy}. Data checks against the first terms of both entries are included (by \texttt{decide +kernel})",
+ thms=r"\texttt{a056737\_average} (limit $\pi^2/6$) and \texttt{a382485\_average} (limit $\sum_{c\ge1}c^{-3}$, identified with $\zeta(3)$ by \texttt{tsum\_eq\_zeta\_three}), both in namespace \texttt{A056737}; the dichotomy is \texttt{dichotomy}. A data check against the first terms of A056737 is included (by \texttt{decide +kernel})",
  hyps=r"""\begin{itemize}\item \texttt{PrimeSumPNT}: $S(x)/(x^2/(2\log x))\to1$ as $x\to\infty$ through the reals (Hypothesis~\ref{hyp:PNT}).\end{itemize}""",
  trust=STD + r" and the named hypothesis.",
- refs=oeis("A056737","Minimum m >= 0 such that n = k(k+m) for some k >= 1") + "\n" + oeis("A382485","a(n) = ceiling(n/d(n)^2), d(n) the largest divisor of n with d(n)^2 <= n")))
+ refs=oeis("A056737") + "\n" + oeis("A382485")))
 
 PAPERS.append(dict(name="A071561", file="A071561", msc="11N25, 11N37",
  kw="middle divisors, multiplication table, natural density",
@@ -48,7 +48,7 @@ PAPERS.append(dict(name="A071561", file="A071561", msc="11N25, 11N37",
  abstract=r"""OEIS A071561 lists the numbers $k$ having no divisor $d$ with $\sqrt{k/2}\le d<\sqrt{2k}$. A conjecture recorded in the entry states that $a(n)/n\to4/3$. We show that $a(n)/n\to1$, so the conjecture is false. The proof reduces to the theorem of Erd\H{o}s (with the exact order due to Ford) that the $N\times N$ multiplication table has $o(N^2)$ distinct entries. The proof is formalized in Lean~4, with that theorem as a named hypothesis.""",
  body=r"""
 \section{Introduction}
-A \emph{middle divisor} of $k$ is a divisor $d$ with $\sqrt{k/2}\le d<\sqrt{2k}$. OEIS A071561~\cite{A071561} lists the numbers $k\ge1$ with no middle divisor; its $n$-th term is $a(n)$. The entry records the conjecture
+A \emph{middle divisor} of $k$ is a divisor $d$ with $\sqrt{k/2}\le d<\sqrt{2k}$. OEIS A071561~\cite{A071561} (R.~G.~Wilson~v, 2002) lists the numbers $k\ge1$ with no middle divisor; its $n$-th term is $a(n)$. The entry records, as an unsigned comment, the conjecture
 \begin{conjecture} $\lim_{n\to\infty}a(n)/n=4/3$. \end{conjecture}
 A.~Eldar noted in 2024 that the data suggest a smaller limit. We show that the limit is $1$.
 \begin{theorem}\label{thm:main} Assume Hypothesis~\ref{hyp:E}. Then $a(n)/n\to1$. In particular the limit is not $4/3$. \end{theorem}
@@ -58,7 +58,7 @@ Ford determined the exact order, $N^2/\bigl((\log N)^{\delta}(\log\log N)^{3/2}\
 \section{Proof}
 Let $x\ge1$ and let $k\le x$ have a middle divisor $d$; put $e=k/d$. The condition $\sqrt{k/2}\le d<\sqrt{2k}$ gives $d^2<2k\le2x$ and $e^2=k^2/d^2\le 2k\le2x$. So $k=de$ is an entry of the multiplication table of size $M=\lfloor\sqrt{2x}\rfloor$. By Hypothesis~\ref{hyp:E} there are $o(M^2)=o(x)$ such $k$. Hence the counting function of A071561 satisfies $\#\{n:a(n)\le x\}=x-o(x)$, and inverting, $a(n)=n+o(n)$. \qed
 
-\begin{remark} The convergence is slow: by Ford's theorem the proportion of $k\le x$ with a middle divisor decays only like a power of $\log x$, which explains why the computed values of $a(n)/n$ stay visibly above $1$ and why a limit such as $4/3$ looked plausible from the data. \end{remark}
+\begin{remark} The convergence is slow: by Ford's theorem the proportion of $k\le x$ with a middle divisor decays only like a power of $\log x$ (times a power of $\log\log x$), which explains why the computed values of $a(n)/n$ stay visibly above $1$ and why a limit such as $4/3$ looked plausible from the data. \end{remark}
 """,
  thms_plural=True,
  thms=r"\texttt{A071561.tendsto\_a\_div (hE : ErdosMultTable)}: $a(n)/n\to1$, and \texttt{A071561.limit\_ne}: the limit is not $4/3$",
@@ -74,8 +74,8 @@ PAPERS.append(dict(name="A208895", file="A208895", msc="11D79, 11A25",
 \section{Introduction}
 Let $a(n)$ be the number of $(x,y,z,t)\in(\Z/n\Z)^4$ with $x^2+y^2+z^2+t^2\equiv1\pmod n$ (OEIS A208895~\cite{A208895}). The entry records the conjecture (G.~Neri, 2018)
 \begin{conjecture} $a(n)=\dfrac n3\displaystyle\sum_{d\mid 2n}d^2\,\mu(2n/d)$, i.e.\ $a(n)=\dfrac{n\,J_2(2n)}{3}$. \end{conjecture}
-Here $J_2=\mathrm{id}^2*\mu$ is the Jordan totient. The entry also records a proved formula, due to L.~T\'oth~\cite{Toth}, in the multiplicative form given by A.~Eldar and P.~Bala.
-\begin{hypothesis}[T\'oth~\cite{Toth}]\label{hyp:T} For $n\ge1$, $a(n)=n^3\prod_{p\mid n,\ p\ \mathrm{odd}}\bigl(1-p^{-2}\bigr)$. \end{hypothesis}
+Here $J_2=\mathrm{id}^2*\mu$ is the Jordan totient. The entry also records a proved formula, due to L.~T\'oth~\cite[Corollary~43]{Toth}, in the multiplicative form given by A.~Eldar and P.~Bala.
+\begin{hypothesis}[T\'oth~{\cite[Corollary~43]{Toth}}]\label{hyp:T} For $n\ge1$, $a(n)=n^3\prod_{p\mid n,\ p\ \mathrm{odd}}\bigl(1-p^{-2}\bigr)$. \end{hypothesis}
 \begin{theorem}\label{thm:main} Assume Hypothesis~\ref{hyp:T}. Then for $n\ge1$, $a(n)=\frac n3\sum_{d\mid 2n}d^2\mu(2n/d)$. \end{theorem}
 The conjecture is thus a direct consequence of a formula already in the entry. We include it for completeness, since the entry still lists it as a conjecture.
 
@@ -84,7 +84,7 @@ The function $J_2=\mathrm{id}^2*\mu$ is multiplicative, and $J_2(p^k)=p^{2k}-p^{
 \[ J_2(2n)=4n^2\cdot\Bigl(1-\frac14\Bigr)\prod_{p\mid n,\ p\ \mathrm{odd}}\Bigl(1-\frac1{p^2}\Bigr)=3n^2\prod_{p\mid n,\ p\ \mathrm{odd}}\Bigl(1-\frac1{p^2}\Bigr). \]
 Therefore $nJ_2(2n)/3=n^3\prod_{p\mid n,\,p\text{ odd}}(1-p^{-2})=a(n)$ by Hypothesis~\ref{hyp:T}. \qed
 """,
- thms_plural=True,
+ hypword="published theorem",
  thms=r"\texttt{A208895.neri (hT : TothFormula)}, with the auxiliary identities \texttt{J\_eq\_G} ($J_2(m)=m^2\prod_{p\mid m}(1-p^{-2})$) and \texttt{neri\_identity}",
  hyps=r"""\begin{itemize}\item \texttt{TothFormula}: for $n\ge1$, $a(n)=n^3\prod_{p\mid n,\,p\ne2}(1-1/p^2)$ in $\mathbb Q$ (Hypothesis~\ref{hyp:T}).\end{itemize}""",
  trust=STD + r" and the named hypothesis.",
@@ -127,7 +127,7 @@ The sum telescopes: $\frac1{18}-T(k)=\frac1{3(k+1)(k+2)(k+3)}$. With $g(t)=t^3-t
 Put $x=rn$, so $x^3=n^3/3$, and $t_0=x+\frac1{3x}=rn+\frac{r^2}{n}$ (note $\frac1{3x}=\frac{r^3}{rn}=\frac{r^2}{n}$). Expanding,
 \[ g(t_0)=x^3+x+\frac1{3x}+\frac1{27x^3}-x-\frac1{3x}=x^3+\frac1{27x^3}=\frac{n^3}3+\frac1{9n^3}. \]
 Let $K=a(n)$ and $m=K+2$. Since $3g(m)$ is an integer greater than $n^3$, $g(m)\ge\frac{n^3+1}3>g(t_0)$; as $g$ is increasing on $[1,\infty)$, $t_0<m$. By minimality of $K$, either $K=1$ (and then $t_0>2=m-1$ is checked directly for $n\ge3$), or $3g(m-1)\le n^3$, so $g(m-1)\le n^3/3<g(t_0)$ and $m-1<t_0$. In both cases $m-1\le t_0<m$, i.e.\ $K\le t_0-1<K+1$, which is the claim. \qed
-\begin{remark} The argument does not use the irrationality of $r$: the gap between $g(t_0)$ and the nearest admissible value of $g(m)$ is at least $\frac13-\frac1{9n^3}>0$. \end{remark}
+\begin{remark} The argument does not use the irrationality of $r$. Above $t_0$ the gap is large: any integer $m$ with $3g(m)>n^3$ has $g(m)-g(t_0)\ge\frac13-\frac1{9n^3}$. Below $t_0$ the proof only uses $g(t_0)-n^3/3=\frac1{9n^3}>0$. \end{remark}
 """,
  thms=r"\texttt{A248186.a\_eq}: for $n\ge3$, $a(n)=\lfloor rn+r^2/n-1\rfloor$ as integers",
  hyps="", trust=STD + ".",

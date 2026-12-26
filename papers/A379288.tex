@@ -30,14 +30,14 @@
 \keywords{divisors, 2-dense sublists, symmetric representation of sigma, OEIS, Lean, formal verification}
 \begin{document}
 \begin{abstract}
-Call a divisor $p$ of $n$ a head if it exceeds twice every smaller divisor of $n$. The heads are the smallest elements of the 2-dense sublists of divisors of $n$. We show that the heads of $n$ are exactly the odd divisors $e$ of $n$ such that no divisor $j$ of $n$ satisfies $j<e<2j$, i.e.\ row $n$ of OEIS A379288. This proves Conjectures 2, 3 and 4 of A379288 (O.~E.~Pol) and the conjectures in A239657 and A243982; combined with H.~Hoft's theorem on A237271 it also gives conjectures in A237271 and A239663. The proofs are formalized in Lean~4.
+Call a divisor $p$ of $n$ a head if it exceeds twice every smaller divisor of $n$. The heads are the smallest elements of the 2-dense sublists of divisors of $n$. We show that the heads of $n$ are exactly the odd divisors $e$ of $n$ such that no divisor $j$ of $n$ satisfies $j<e<2j$, i.e.\ row $n$ of OEIS A379288. This proves Conjectures 2, 3 and 4 of A379288 (O.~E.~Pol) and, with Sylvester's classical count of partitions into consecutive parts, the conjecture in A239657. Combined with H.~Hoft's theorem that the rows of A379288 have length A237271$(n)$, it also gives the conjectures in A243982, Conjectures 2 and 3 of A237271, and Conjectures 3 and 4 of A239663. The unconditional parts are formalized in Lean~4; Hoft's theorem is not.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
 Let $1=d_1<d_2<\dots<d_\tau=n$ be the divisors of $n$. A \emph{2-dense sublist} is a maximal run $d_i,\dots,d_j$ of consecutive divisors with $d_{l+1}\le 2d_l$ for $i\le l<j$. Call a divisor $p$ a \emph{head} if $p>2d$ for every divisor $d<p$ of $n$, equivalently if $p=1$ or $p>2d'$ for the divisor $d'$ immediately before $p$. The heads are exactly the first elements of the 2-dense sublists.
 
-OEIS A379288~\cite{A379288} (O.~E.~Pol) is the triangle whose row $n$ lists the odd divisors $e$ of $n$ such that no divisor $j$ of $n$ satisfies $j<e<2j$. The entry lists four conjectures. Conjecture~1, that the length of row $n$ equals A237271$(n)$ (the number of parts of the symmetric representation of $\sigma(n)$), has been proved by H.~Hoft. Conjectures 2 and 3 say that row $n$ consists of the smallest elements of the 2-dense sublists (Conjecture~2), equivalently of the divisors greater than twice the previous divisor (Conjecture~3). Conjecture~4 says that A005279 (the numbers $n$ having divisors $d<e<2d$) is the set of $n$ whose number A001227$(n)$ of odd divisors exceeds the number of 2-dense sublists.
+OEIS A379288~\cite{A379288} (O.~E.~Pol) is the triangle whose row $n$ lists the odd divisors $e$ of $n$ such that no divisor $j$ of $n$ satisfies $j<e<2j$. The entry lists four conjectures. Conjecture~1, that the length of row $n$ equals A237271~\cite{A237271}$(n)$ (the number of parts of the symmetric representation of $\sigma(n)$), has been proved by H.~Hoft. Conjectures 2 and 3 say that row $n$ consists of the smallest elements of the 2-dense sublists (Conjecture~2), equivalently of the divisors greater than twice the previous divisor (Conjecture~3). Conjecture~4 says that A005279~\cite{A005279} (the numbers $n$ having divisors $d<e<2d$) is the set of $n$ whose number A001227~\cite{A001227}$(n)$ of odd divisors exceeds the number of 2-dense sublists.
 
 \begin{theorem}[Key lemma]\label{thm:main} The heads of $n$ are exactly the entries of row $n$ of A379288. \end{theorem}
 
@@ -47,36 +47,43 @@ OEIS A379288~\cite{A379288} (O.~E.~Pol) is the triangle whose row $n$ lists the 
 \emph{Odd divisors.} Let $p$ be an odd divisor. It fails to be a head if and only if some divisor $d<p$ has $2d\ge p$. Since $p$ is odd, $2d=p$ is impossible, so this happens if and only if some divisor $d$ satisfies $d<p<2d$. This is precisely the condition excluded in row $n$ of A379288. \qed
 
 \section{Consequences}
-Let $h(n)$ be the number of heads, which is the number of 2-dense sublists of the divisors of $n$, and let $\mathrm{od}(n)=$ A001227$(n)$ be the number of odd divisors.
-\begin{corollary}\label{cor} The following conjectures, as recorded in the OEIS on 18 December 2026, hold.
+Let $h(n)$ be the number of heads. Since each 2-dense sublist has exactly one head, its first element, $h(n)$ is also the number of 2-dense sublists of the divisors of $n$. Let $\mathrm{od}(n)=$ A001227$(n)$ be the number of odd divisors. By Sylvester's classical theorem, $\mathrm{od}(n)$ is also the number of partitions of $n$ into consecutive positive parts (as recorded in A001227).
+\begin{corollary}\label{cor} The following conjectures, as recorded in the OEIS, hold.
 \begin{enumerate}
-\item A379288, Conjectures 2 and 3: row $n$ is the set of heads (Theorem~\ref{thm:main}).
-\item A379288, Conjecture 4: $n$ is in A005279 if and only if $\mathrm{od}(n)>h(n)$. Indeed, by Theorem~\ref{thm:main}, $\mathrm{od}(n)-h(n)$ counts the odd divisors $e$ having a divisor $j$ with $j<e<2j$. It remains to see that if $n$ has divisors $d<e<2d$ at all, then it has such a pair with $e$ odd. Argue by induction on $e$. If $e$ is odd we are done. If $e$ and $d$ are both even, then $d/2<e/2<d$ is a smaller pair of divisors. If $e$ is even and $d$ is odd, then $e/2<d<e=2\cdot(e/2)$, so $(e/2,d)$ is a pair with odd upper member.
-\item A239657: $\mathrm{od}(n)-h(n)=$ A239657$(n)$, by the same count.
-\item A243982: $\tau(n)-h(n)$ is the number of divisors $r>1$ with $r\le 2\cdot$(previous divisor), since every non-head divisor is of this form.
+\item A379288, Conjectures 2 and 3: row $n$ is the set of heads.
+\item A379288, Conjecture 4: $n$ is in A005279 if and only if $\mathrm{od}(n)>h(n)$.
+\item A239657~\cite{A239657}: A239657$(n)$ equals the number of partitions of $n$ into consecutive parts minus the number of 2-dense sublists, i.e.\ $\mathrm{od}(n)-h(n)$.
 \end{enumerate}
-Combined with Hoft's proof of A379288 Conjecture~1 (row length equals A237271$(n)$), this yields A237271 Conjecture~3 and the conjectures in A243982 and A239663 (Conjecture~4) stated in terms of the symmetric representation of $\sigma(n)$. Hoft's theorem itself is not formalized here.
 \end{corollary}
+\begin{proof} Item 1 is Theorem~\ref{thm:main}. For item 2, by Theorem~\ref{thm:main}, $\mathrm{od}(n)-h(n)$ counts the odd divisors $e$ having a divisor $j$ with $j<e<2j$. It remains to see that if $n$ has divisors $d<e<2d$ at all, then it has such a pair with $e$ odd. Argue by induction on $e$. If $e$ is odd we are done. If $e$ and $d$ are both even, then $d/2<e/2<d$ is a smaller pair of divisors. If $e$ is even and $d$ is odd, then $e/2<d<e=2\cdot(e/2)$, so $(e/2,d)$ is a pair with odd upper member. For item 3, A239657$(n)$ is by definition the number of odd divisors $m$ of $n$ having a divisor $d$ with $d<m<2d$, which is $\mathrm{od}(n)-h(n)$ by the same count, and $\mathrm{od}(n)$ is the number of partitions into consecutive parts. \end{proof}
+
+\begin{remark}[Consequences of Hoft's theorem] H.~Hoft proved A379288 Conjecture~1: the length of row $n$ is A237271$(n)$, the number of parts of the symmetric representation of $\sigma(n)$. With Theorem~\ref{thm:main} this gives A237271$(n)=h(n)$, from which the following conjectures follow at once.
+\begin{itemize}
+\item A237271, Conjectures 2 and 3: A237271$(n)$ is the number of 2-dense sublists, and the number of divisors greater than twice the previous divisor.
+\item A243982~\cite{A243982}: A243982$(n)=\tau(n)-$A237271$(n)=\tau(n)-h(n)$ is the number of divisors $r$ with $r\le 2\cdot$(previous divisor), since these are exactly the divisors that are not heads.
+\item A239663~\cite{A239663}, Conjectures 3 and 4: A239663$(n)$, the least $k$ with A237271$(k)=n$, is the least $k$ with $n$ 2-dense sublists, equivalently with $n$ heads.
+\end{itemize}
+These depend on Hoft's theorem, which is not formalized here. The Lean theorem \texttt{a243982} proves only the identity $\tau(n)-h(n)=\#\{\text{non-heads}\}$. \end{remark}
 
 \section{Formal verification}\label{sec:lean}
-The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A379288.lean}. The main theorems are \texttt{heads\_eq\_row} (Theorem~\ref{thm:main}), \texttt{conj4}, \texttt{a239657}, \texttt{a243982} in namespace \texttt{A379288}.
+The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A379288.lean}. The main theorems are \texttt{heads\_eq\_row} (Theorem~\ref{thm:main}), \texttt{conj4}, \texttt{a239657} (in the form with $\mathrm{od}(n)$; Sylvester's theorem is not formalized), and the identity \texttt{a243982}, all in namespace \texttt{A379288}. The Lean code does not define 2-dense sublists; it works with heads directly.
 
-The proof uses no hypotheses beyond the Lean kernel and the standard axioms.
+The formal proof uses no hypotheses.
 
 \noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
 
 \section*{Statement on the use of AI}
-The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step, except the finite computations evaluated by \texttt{native\_decide} that are listed there, which rely on Lean's compiler.
 
 \begin{thebibliography}{99}
-\bibitem{A379288} OEIS Foundation Inc., Entry A379288, \emph{Triangle read by rows: odd divisors e of n such that no divisor j of n satisfies j < e < 2j}, \url{https://oeis.org/A379288}.
-\bibitem{A237271} OEIS Foundation Inc., Entry A237271, \emph{Number of parts in the symmetric representation of sigma(n)}, \url{https://oeis.org/A237271}.
-\bibitem{A239657} OEIS Foundation Inc., Entry A239657, \emph{Related to 2-dense sublists of divisors}, \url{https://oeis.org/A239657}.
-\bibitem{A243982} OEIS Foundation Inc., Entry A243982, \emph{Related to 2-dense sublists of divisors}, \url{https://oeis.org/A243982}.
-\bibitem{A239663} OEIS Foundation Inc., Entry A239663, \emph{Related to the symmetric representation of sigma(n)}, \url{https://oeis.org/A239663}.
-\bibitem{A005279} OEIS Foundation Inc., Entry A005279, \emph{Numbers having divisors d, e with d < e < 2d}, \url{https://oeis.org/A005279}.
-\bibitem{A001227} OEIS Foundation Inc., Entry A001227, \emph{Number of odd divisors of n}, \url{https://oeis.org/A001227}.
+\bibitem{A379288} OEIS Foundation Inc., Entry A379288, \emph{Irregular triangle read by rows in which row n lists the odd divisors of n excluding odd divisors e for which there exists another divisor j with j < e < 2*j.}, \url{https://oeis.org/A379288}.
+\bibitem{A237271} OEIS Foundation Inc., Entry A237271, \emph{Number of parts in the symmetric representation of sigma(n).}, \url{https://oeis.org/A237271}.
+\bibitem{A239657} OEIS Foundation Inc., Entry A239657, \emph{Number of odd divisors m of n such that there is a divisor d of n with d < m < 2*d.}, \url{https://oeis.org/A239657}.
+\bibitem{A243982} OEIS Foundation Inc., Entry A243982, \emph{Number of divisors of n minus the number of parts in the symmetric representation of sigma(n).}, \url{https://oeis.org/A243982}.
+\bibitem{A239663} OEIS Foundation Inc., Entry A239663, \emph{a(n) is the smallest number k such that the symmetric representation of sigma(k) has n parts.}, \url{https://oeis.org/A239663}.
+\bibitem{A005279} OEIS Foundation Inc., Entry A005279, \emph{Numbers having divisors d, e with d < e < 2*d.}, \url{https://oeis.org/A005279}.
+\bibitem{A001227} OEIS Foundation Inc., Entry A001227, \emph{Number of odd divisors of n.}, \url{https://oeis.org/A001227}.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
 \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.
