@@ -1,0 +1,78 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}{Hypothesis}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\lpf}{lpf}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\setlength{\emergencystretch}{3em}
+
+\title[OEIS A257007]{Zagier-reduced forms of discriminant $n^2\mp4$: proofs of Oudra's conjectures in OEIS A257007 and A257008}
+\author{Joseph S. Farland}
+\address{Independent researcher}
+\urladdr{https://orcid.org/0009-0007-6809-804X}
+\date{26 December 2026}
+\subjclass[2020]{11E16, 11A25}
+\keywords{Zagier-reduced binary quadratic forms, divisor function, integer matrices, OEIS, Lean, formal verification}
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the number of Zagier-reduced binary quadratic forms of discriminant $n^2-4$ (OEIS A257007), resp.\ $n^2+4$ (OEIS A257008). R.~Oudra conjectured in December 2026 that $a(n)=\frac12\sum_{k=1}^{n-1}\tau(k(n-k)-1)$, resp.\ $a(n)=\frac12\sum_{k=0}^{n}\tau(k(n-k)+1)$. We prove both by an explicit bijection between reduced forms and integer matrices of trace $n$ and determinant $\pm1$, followed by an involution. The proofs are formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A binary quadratic form $Ax^2+Bxy+Cy^2$ with discriminant $D=B^2-4AC$ is \emph{Zagier-reduced}~\cite{Zagier} if $A>0$, $C>0$ and $B>A+C$. Let $F(D)$ be the number of Zagier-reduced forms of discriminant $D$. The entries A257007~\cite{A257007} and A257008~\cite{A257008} are $F(n^2-4)$ and $F(n^2+4)$, and record the conjectures (R.~Oudra, 1 and 3 December 2026)
+\[ F(n^2-4)=\frac12\sum_{k=1}^{n-1}\tau\bigl(k(n-k)-1\bigr),\qquad F(n^2+4)=\frac12\sum_{k=0}^{n}\tau\bigl(k(n-k)+1\bigr). \]
+\begin{theorem}\label{thm:main} For $n\ge1$ and $s=\pm1$,
+\[ 2F(n^2-4s)=\sum_{\substack{0\le k\le n\\ k(n-k)-s\ge1}}\tau\bigl(k(n-k)-s\bigr). \]
+For $s=1$ the sum runs over $1\le k\le n-1$ and for $s=-1$ over $0\le k\le n$, which gives both conjectures. \end{theorem}
+
+\section{Proof}
+Fix $s\in\{1,-1\}$ and $D=n^2-4s$. Let $\mathcal M$ be the set of integer matrices $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ with
+\[ a,d\ge0,\quad b,c\ge1,\quad a+d=n,\quad ad-bc=s. \]
+\emph{Counting $\mathcal M$.} For each $a\in[0,n]$ we have $d=n-a$, and the pairs $(b,c)$ are the factorizations $bc=a(n-a)-s$ into positive factors. There are $\tau(a(n-a)-s)$ of them when $a(n-a)-s\ge1$ and none otherwise. So $|\mathcal M|$ is the sum in the theorem.
+
+\emph{Bijection.} Let $\mathcal M^+=\{M\in\mathcal M: c+d>a+b\}$. The maps
+\begin{gather*} (A,B,C)\mapsto(a,b,c,d)=\Bigl(\frac{n+2A-B}{2},\ B-A-C,\ A,\ \frac{n+B-2A}{2}\Bigr),\\ (a,b,c,d)\mapsto(A,B,C)=(c,\ d+2c-a,\ c+d-a-b) \end{gather*}
+are mutually inverse bijections between Zagier-reduced forms of discriminant $D$ and $\mathcal M^+$. (One checks: $B\equiv n\pmod2$ because $B^2\equiv D\equiv n^2\pmod 4$; $a+d=n$; $ad-bc=(n^2-(B-2A)^2)/4-A(B-A-C)=(n^2-B^2+4AC)/4=s$; $b\ge1\iff B>A+C$; $c\ge1\iff A>0$; $c+d-a-b=C>0$; and $a,d\ge0$ follows from these.)
+
+\emph{Involution.} The map $(a,b,c,d)\mapsto(d,c,b,a)$ preserves $\mathcal M$ (trace and determinant are unchanged) and exchanges the conditions $c+d>a+b$ and $c+d<a+b$. Equality $c+d=a+b$ is impossible: with $d=a+b-c$, the determinant condition becomes $a(a+b-c)-bc=(a-c)(a+b)=s=\pm1$, which forces $a+b=1$ since $a+b\ge b\ge1$. Then $a=0$, $b=1$, and $-c=s$, so $s=-1$ and $c=1$ (as $c\ge1$). But then $d=a+b-c=0$ and $n=a+d=0$, excluded by $n\ge1$. Hence $\mathcal M$ splits into $\mathcal M^+$ and its mirror image, $|\mathcal M|=2|\mathcal M^+|=2F(D)$. \qed
+
+\begin{remark} In the formalization, forms are taken with natural-number coefficients, which loses nothing since $A,C>0$ and $B>A+C$ force $B>0$; the set of forms is written as a filter of a finite box, and a lemma shows that the box contains every reduced form. \end{remark}
+
+\section{Formal verification}\label{sec:lean}
+The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A257007.lean}. The main theorems are \texttt{A257007.a257007} and \texttt{A257007.a257008}, stating $2\cdot\#\mathrm{forms}(n^2\mp4)$ equals the respective divisor sum for $n\ge1$.
+
+The proof uses no hypotheses beyond the Lean kernel and the standard axioms.
+
+\noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
+
+\section*{Statement on the use of AI}
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+
+\begin{thebibliography}{99}
+\bibitem{A257007} OEIS Foundation Inc., Entry A257007, \emph{Number of Zagier-reduced binary quadratic forms of discriminant n\textasciicircum{}2-4}, \url{https://oeis.org/A257007}.
+\bibitem{A257008} OEIS Foundation Inc., Entry A257008, \emph{Number of Zagier-reduced binary quadratic forms of discriminant n\textasciicircum{}2+4}, \url{https://oeis.org/A257008}.
+\bibitem{Zagier} D.~Zagier, \emph{Zetafunktionen und quadratische K\"orper}, Springer, Berlin, 1981.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.
+\bibitem{Repo} J.~S.~Farland, \emph{OEISconjectures: Lean formalizations of settled OEIS conjectures}, \url{https://github.com/jkfarland-bot/OEISconjectures}.
+
+\end{thebibliography}
+\end{document}

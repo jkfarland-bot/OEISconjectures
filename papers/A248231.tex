@@ -1,0 +1,74 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}{Hypothesis}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\lpf}{lpf}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\setlength{\emergencystretch}{3em}
+
+\title[OEIS A248231]{Tails of $\zeta(5)$: proof of Oudra's formula $a(n)=\lfloor\sqrt{n^2/2-1}+1/2\rfloor$ in OEIS A248231}
+\author{Joseph S. Farland}
+\address{Independent researcher}
+\urladdr{https://orcid.org/0009-0007-6809-804X}
+\date{26 December 2026}
+\subjclass[2020]{11M06, 11B83, 26D15}
+\keywords{tails of zeta(5), telescoping bounds, floor function, OEIS, Lean, formal verification}
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the least $k$ with $\zeta(5)-\sum_{h=1}^k h^{-5}<n^{-4}$ (OEIS A248231). R.~Oudra conjectured in 2023 that $a(n)=\lfloor\sqrt{n^2/2-1}+1/2\rfloor$ for $n>1$. We prove it with explicit two-sided telescoping bounds for the tail $\sum_{h>k}h^{-5}$ and a congruence modulo $8$, without any numerical computation. The proof is formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $T(k)=\sum_{h>k}h^{-5}=\zeta(5)-\sum_{h\le k}h^{-5}$. OEIS A248231~\cite{A248231} is $a(n)=\min\{k\ge0: T(k)<n^{-4}\}$. The entry records the conjecture (R.~Oudra, 2023) proved here.
+\begin{theorem}\label{thm:main} For $n\ge2$, $a(n)=\bigl\lfloor\sqrt{n^2/2-1}+1/2\bigr\rfloor$. \end{theorem}
+Since $T(k)\approx\frac1{4(k+1/2)^4}$, the condition $T(k)<n^{-4}$ is roughly $(2k+1)^2>2n^2$, and the content of the theorem is that the error terms never decide the outcome.
+
+\section{Proof}
+\emph{Telescoping bounds.} For real $a$ let $G_a(x)=\frac1{4x^4}-\frac a{x^6}$. One checks the one-step inequalities
+\begin{align*}
+G_a(h-\tfrac12)-G_a(h+\tfrac12)&\ge h^{-5}\quad (a=\tfrac16,\ h\ge3;\ \text{and }a=0,\ h\ge1),\\
+G_a(h-\tfrac12)-G_a(h+\tfrac12)&\le h^{-5}\quad (a=\tfrac14,\ h\ge2).
+\end{align*}
+After clearing denominators, each is a polynomial inequality in $h$; substituting $h=t+h_0$ with $h_0$ the stated lower limit, the resulting polynomial in $t$ has only nonnegative coefficients, which proves it for $t\ge0$. Summing over $h>k$ and using $G_a(x)\to0$ gives, with $u=k+\frac12$,
+\[ G_{1/4}(u)\le T(k)\le G_{1/6}(u)\qquad(k\ge1\text{ resp. }k\ge2). \]
+
+\emph{The congruence.} Put $\delta=u^2-n^2/2$, so $4\delta=(2k+1)^2-2n^2$ is an integer. Since an odd square is $\equiv1\pmod 8$ and $2n^2\equiv0$ or $2\pmod 8$, we get $4\delta\equiv\pm1\pmod 8$. In particular $4\delta\notin\{-2,-3,-4\}$. Hence either $4\delta\ge-1$ or $4\delta\le-5$.
+
+\emph{Conclusion.} If $4\delta\ge-1$, then $T(k)\le G_{1/6}(u)<\frac1{(2u^2+1/2)^2}\le\frac1{n^4}$, using $2u^2+\frac12=n^2+2\delta+\frac12\ge n^2$. If $4\delta\le-5$, then $T(k)\ge G_{1/4}(u)\ge\frac1{(2u^2+5/2)^2}\ge\frac1{n^4}$, using $2u^2+\frac52\le n^2$. (The middle inequalities $G_{1/6}(u)<(2u^2+\frac12)^{-2}$ and $G_{1/4}(u)\ge(2u^2+\frac52)^{-2}$ are again polynomial inequalities with positive coefficients after a shift; the cases $k=0,1$ are done by hand.) Therefore $T(k)<n^{-4}$ if and only if $(2k+1)^2\ge 2n^2-1$, and $a(n)$ is the least such $k$. Finally, $K=\lfloor\sqrt{n^2/2-1}+\frac12\rfloor$ is the least integer with $K+\frac12>\sqrt{n^2/2-1}$, i.e.\ with $(2K+1)^2>2n^2-4$; by the same congruence ($(2K+1)^2\notin\{2n^2-3,2n^2-2\}$), this is the least $K$ with $(2K+1)^2\ge 2n^2-1$. So $a(n)=K$. \qed
+
+\section{Formal verification}\label{sec:lean}
+The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A248231.lean}. The main theorem is \texttt{A248231.a\_eq}: for $n\ge2$, $a(n)=\lfloor\sqrt{n^2/2-1}+1/2\rfloor$ as integers, where $\zeta(5)$ is defined as the series $\sum_{h\ge1}h^{-5}$.
+
+The proof uses no hypotheses beyond the Lean kernel and the standard axioms.
+
+\noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). No numerical evaluation is used.
+The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
+
+\section*{Statement on the use of AI}
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+
+\begin{thebibliography}{99}
+\bibitem{A248231} OEIS Foundation Inc., Entry A248231, \emph{Least k such that zeta(5) - Sum\_\{h=1..k\} 1/h\textasciicircum{}5 < 1/n\textasciicircum{}4}, \url{https://oeis.org/A248231}.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.
+\bibitem{Repo} J.~S.~Farland, \emph{OEISconjectures: Lean formalizations of settled OEIS conjectures}, \url{https://github.com/jkfarland-bot/OEISconjectures}.
+
+\end{thebibliography}
+\end{document}

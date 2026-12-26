@@ -1,0 +1,67 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}{Hypothesis}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\lpf}{lpf}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\setlength{\emergencystretch}{3em}
+
+\title[OEIS A394399]{Twin-prime averages $k$ with $\gcd(k,\sigma(k))=3$ are twice squares: a proof of the conjecture in OEIS A394399}
+\author{Joseph S. Farland}
+\address{Independent researcher}
+\urladdr{https://orcid.org/0009-0007-6809-804X}
+\date{26 December 2026}
+\subjclass[2020]{11A25, 11A41}
+\keywords{sum of divisors, twin primes, OEIS, Lean, formal verification}
+\begin{document}
+\begin{abstract}
+OEIS A394399 lists the averages $k$ of twin prime pairs with $\gcd(k,\sigma(k))=3$. A conjecture recorded in the entry (2026) states that every term has the form $2m^2$. We prove it, using the classical fact that $\sigma(n)$ is odd only when $n$ is a square or twice a square. The proof is formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+OEIS A394399~\cite{A394399} lists the numbers $k$ such that $k-1$ and $k+1$ are both prime (OEIS A014574) and $\gcd(k,\sigma(k))=3$, where $\sigma$ is the sum of divisors. The entry records the conjecture (2026):
+\begin{conjecture} All terms are of the form $2m^2$. \end{conjecture}
+\begin{theorem}\label{thm:main} If $k-1$ and $k+1$ are prime and $\gcd(k,\sigma(k))=3$, then $k=2m^2$ for some integer $m$. \end{theorem}
+
+\section{Proof}
+\begin{lemma}[classical]\label{lem:odd} If $\sigma(n)$ is odd, then $n=m^2$ or $n=2m^2$. \end{lemma}
+\begin{proof} Write $n=2^a u$ with $u$ odd. Since $\sigma$ is multiplicative, $\sigma(n)=\sigma(2^a)\sigma(u)$, so $\sigma(u)$ is odd. For an odd prime power, $\sigma(p^e)=1+p+\dots+p^e\equiv e+1\pmod 2$, so every exponent in $u$ is even and $u$ is a square, $u=v^2$. If $a$ is even, $n=(2^{a/2}v)^2$; if $a$ is odd, $n=2(2^{(a-1)/2}v)^2$. \end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}] The number $k$ is even, since otherwise $k-1$ and $k+1$ would be two even primes. As $\gcd(k,\sigma(k))=3$ is odd and $k$ is even, $\sigma(k)$ is odd. By Lemma~\ref{lem:odd}, $k=m^2$ or $k=2m^2$. If $k=m^2$, then $k-1=(m-1)(m+1)$ is prime only for $m=2$, i.e.\ $k=4$; but $\gcd(4,\sigma(4))=\gcd(4,7)=1\ne3$. Hence $k=2m^2$. \end{proof}
+
+\section{Formal verification}\label{sec:lean}
+The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A394399.lean}. The main theorem is \texttt{A394399.twice\_square} (with the lemma \texttt{odd\_sigma}).
+
+The proof uses no hypotheses beyond the Lean kernel and the standard axioms.
+
+\noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
+
+\section*{Statement on the use of AI}
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+
+\begin{thebibliography}{99}
+\bibitem{A394399} OEIS Foundation Inc., Entry A394399, \emph{Twin prime averages k with gcd(k, sigma(k)) = 3}, \url{https://oeis.org/A394399}.
+\bibitem{A014574} OEIS Foundation Inc., Entry A014574, \emph{Average of twin prime pairs}, \url{https://oeis.org/A014574}.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.
+\bibitem{Repo} J.~S.~Farland, \emph{OEISconjectures: Lean formalizations of settled OEIS conjectures}, \url{https://github.com/jkfarland-bot/OEISconjectures}.
+
+\end{thebibliography}
+\end{document}

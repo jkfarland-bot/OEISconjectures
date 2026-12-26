@@ -1,0 +1,82 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}{Hypothesis}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\lpf}{lpf}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\setlength{\emergencystretch}{3em}
+
+\title[OEIS A033955]{Remainders of $p_n$ modulo the smaller primes: a proof of a conjecture in OEIS A033955}
+\author{Joseph S. Farland}
+\address{Independent researcher}
+\urladdr{https://orcid.org/0009-0007-6809-804X}
+\date{26 December 2026}
+\subjclass[2020]{11A41, 11N05}
+\keywords{prime remainders, primes in short intervals, OEIS, Lean, formal verification}
+\begin{document}
+\begin{abstract}
+Let $a(n)=\sum_{k<n}(p_n \bmod p_k)$, where $p_k$ is the $k$-th prime (OEIS A033955). A conjecture recorded in the entry (A.~del Arte, 2026) states that $a(n)>p_n$ for all $n>6$. We prove it, using Schoenfeld's explicit prime-gap theorem for large $p_n$ and a verified computation for the rest. The proof is formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For $n\ge1$ let $p_n$ be the $n$-th prime and
+\[ a(n)=\sum_{k=1}^{n-1}\bigl(p_n \bmod p_k\bigr), \]
+the sequence A033955 of the OEIS~\cite{A033955,OEIS}. The entry records the following conjecture of A.~del Arte (2026).
+\begin{conjecture} For all $n>6$, $a(n)>p_n$. \end{conjecture}
+The first values are $a(1),\dots,a(7)=0,1,3,4,8,13,18$, so the bound fails for $n\le6$ (with $a(6)=p_6=13$) and holds at $n=7$. We prove the conjecture.
+\begin{theorem}\label{thm:main} Assume Schoenfeld's prime-gap estimate (Hypothesis~\ref{hyp:S}). Then $a(n)>p_n$ for every $n>6$. \end{theorem}
+Hypothesis~\ref{hyp:S} is a published theorem~\cite[Theorem~12]{S76}; it is kept as an explicit assumption only because its proof (an explicit zero-free region and zero computations for $\zeta$) is not formalized.
+\begin{hypothesis}[Schoenfeld~\cite{S76}]\label{hyp:S} For every real $x\ge 2010760$ there is a prime $q$ with $x<q<x\,(1+1/16597)$. \end{hypothesis}
+
+\section{Proof}
+\begin{lemma}\label{lem:three} Let $p$ be a prime. If there are three primes $q$ with $p/2<q<2p/3$, then $\sum_{q<p}(p\bmod q)>p$, the sum over primes $q<p$. \end{lemma}
+\begin{proof} If $p/2<q<p$ then $p=1\cdot q+(p-q)$ with $0\le p-q<q$, so $p\bmod q=p-q$. For $q<2p/3$ this exceeds $p/3$. Three such primes contribute more than $p$, and all other terms are nonnegative. \end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}] Write $p=p_n$; then $n>6$ means $p\ge17$.
+
+\emph{Large $p$.} Let $p\ge 4021520$ and $x_0=p/2\ge 2010760$. Hypothesis~\ref{hyp:S} gives a prime $q_1\in(x_0,x_0(1+\varepsilon))$ with $\varepsilon=1/16597$; applied at $x_1=q_1$ and then at $x_2=q_2$ it gives primes $q_1<q_2<q_3<x_0(1+\varepsilon)^3$. Since $(1+\varepsilon)^3<4/3$, all three lie in $(p/2,2p/3)$, and Lemma~\ref{lem:three} applies.
+
+\emph{Middle range.} For $61<p<4021520$ the existence of three primes in $(p/2,2p/3)$ is checked by a program. The program is a function in Lean whose output is proved to imply the statement (a sound checker), and its evaluation is carried out by \texttt{native\_decide}.
+
+\emph{Small range.} For $17\le p\le 61$ the inequality $a(n)>p_n$ is checked directly by the Lean kernel (\texttt{decide}). \end{proof}
+
+\begin{remark} Each prime $q\in(p/2,2p/3)$ alone contributes more than $p/3$, so the conjecture is a statement about short intervals rather than about the whole sum; by the prime number theorem the number of primes in $(p/2,2p/3)$ grows like $p/(6\log p)$, and $a(n)$ is in fact of order $p_n^2/\log p_n$. \end{remark}
+
+\section{Formal verification}\label{sec:lean}
+The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A033955.lean}. The main theorem is \texttt{A033955.a\_gt\_prime (hS : SchoenfeldGap) : 6 < n → prime n < a n}.
+
+The proof uses the following published estimate, stated in Lean as named hypotheses of type \texttt{Prop} (never as axioms), so that every theorem that relies on them carries them as explicit assumptions:
+\begin{itemize}\item \texttt{SchoenfeldGap}: for every natural $x\ge2010760$ there is a prime $q$ with $x<q$ and $16597\,q<16598\,x$ (Hypothesis~\ref{hyp:S}).\end{itemize}
+
+\noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), one evaluation by \texttt{native\_decide} (the check \texttt{checkAll\_4021520}, about two minutes), and the named hypothesis.
+The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
+
+\section*{Statement on the use of AI}
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+
+\begin{thebibliography}{99}
+\bibitem{A033955} OEIS Foundation Inc., Entry A033955, \emph{a(n) = Sum\_\{k=1..n-1\} (prime(n) mod prime(k))}, \url{https://oeis.org/A033955}.
+\bibitem{S76} L.~Schoenfeld, \emph{Sharper bounds for the Chebyshev functions $\theta(x)$ and $\psi(x)$. II}, Math. Comp. \textbf{30} (1976), 337--360.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.
+\bibitem{Repo} J.~S.~Farland, \emph{OEISconjectures: Lean formalizations of settled OEIS conjectures}, \url{https://github.com/jkfarland-bot/OEISconjectures}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,79 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}{Hypothesis}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\lpf}{lpf}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\setlength{\emergencystretch}{3em}
+
+\title[OEIS A288966]{The iteration count of the HyperbolaTiles algorithm: a proof of the formula conjectured in OEIS A288966}
+\author{Joseph S. Farland}
+\address{Independent researcher}
+\urladdr{https://orcid.org/0009-0007-6809-804X}
+\date{26 December 2026}
+\subjclass[2020]{11A51, 11Y05, 68W40}
+\keywords{factorization algorithm, least prime factor, loop invariant, OEIS, Lean, formal verification}
+\begin{document}
+\begin{abstract}
+OEIS A288966 is the number of iterations that the ``HyperbolaTiles'' algorithm, given in the entry as a Java program, needs to factor $n$. R.~Oudra conjectured in 2024 that $a(n)=n+\mathrm{lpf}(n)-n/\mathrm{lpf}(n)-1$ for $n>1$, where $\mathrm{lpf}$ is the least prime factor. We prove the formula by a loop invariant. The Java loop is transcribed line by line into Lean~4 and the formula is proved for that transcription.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+OEIS A288966~\cite{A288966} is the number of iterations of the loop in the ``HyperbolaTiles'' program of the entry, which factors $n$ by walking along the hyperbola $xy=n$. The entry records the conjecture (R.~Oudra, 2024)
+\begin{conjecture} $a(n)=n+A020639(n)-A032742(n)-1$ for $n>1$, \end{conjecture}
+where $A020639(n)=\lpf(n)$ is the least prime factor of $n$ and $A032742(n)=n/\lpf(n)$ is its largest proper divisor.
+
+The program keeps integers $i,x,y,p,q$, starts from $i=x=y=p=0$, $q=n$, and in each iteration updates them by fixed rules until a stopping condition holds; $i$ counts the iterations. We transcribe the loop line by line as a function \texttt{loop} with an explicit fuel bound, and let $\mathrm{tiles}(n)$ be its iteration count from the start state (or ``none'' if the fuel runs out).
+\begin{theorem}\label{thm:main} For $n\ge2$, the loop terminates and $\mathrm{tiles}(n)=n+\lpf(n)-n/\lpf(n)-1$. \end{theorem}
+
+\section{Proof}
+\emph{Invariant.} After the first iteration the state is $p=1$, $q=n-1$. From then on the program maintains
+\[ x=n-pq-p,\qquad y=n-(p+1)q. \]
+So each iteration does one of three things, according to the sign of $y$: if $(p+1)q>n$ it lowers $q$ by one; if $(p+1)q<n$ it raises $p$ by one; and if $(p+1)q=n$ it stops.
+
+\emph{The walk stays above the hyperbola.} The walk preserves $(p+1)(q+1)>n$. Moreover $p$ is raised from $p$ to $p+1$ only when $(p+1)q<n<(p+1)(q+1)$, and then $p+1\nmid n$, because $n/(p+1)$ would lie strictly between $q$ and $q+1$. By induction, when the walk reaches a state with first coordinate $p$, no $d\in[2,p]$ divides $n$.
+
+\emph{Stopping point.} The walk stops at the first state with $(p+1)q=n$. By the previous paragraph, $p+1$ is then the least divisor of $n$ greater than $1$, i.e.\ $p+1=\lpf(n)$ and $q=n/\lpf(n)$. Conversely, the walk cannot pass $p+1=\lpf(n)$ without stopping: when $p+1=\lpf(n)$, $q$ decreases until $(p+1)q\le n$, and the first such $q$ is $n/\lpf(n)$.
+
+\emph{Counting.} The iterations are: the first one; $\lpf(n)-2$ iterations that raise $p$ from $1$ to $\lpf(n)-1$; $n-1-n/\lpf(n)$ iterations that lower $q$ from $n-1$ to $n/\lpf(n)$; and the final, stopping iteration. In total
+\[ 1+(\lpf(n)-2)+\bigl(n-1-n/\lpf(n)\bigr)+1=n+\lpf(n)-n/\lpf(n)-1. \]
+The precise bookkeeping of the first and last iterations is carried out in the formal proof, which works with the transcription of the Java code itself. \qed
+
+\section{Formal verification}\label{sec:lean}
+The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A288966.lean}. The main theorem is \texttt{A288966.tiles\_eq}: for $n\ge2$, \texttt{tiles n = some (n + n.minFac - n / n.minFac - 1)}. A data check against the first terms of the entry is also included (by \texttt{decide +kernel}).
+
+The proof uses no hypotheses beyond the Lean kernel and the standard axioms.
+
+\noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
+
+\section*{Statement on the use of AI}
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+
+\begin{thebibliography}{99}
+\bibitem{A288966} OEIS Foundation Inc., Entry A288966, \emph{Number of iterations of the HyperbolaTiles algorithm to factorize n}, \url{https://oeis.org/A288966}.
+\bibitem{A020639} OEIS Foundation Inc., Entry A020639, \emph{Least prime dividing n}, \url{https://oeis.org/A020639}.
+\bibitem{A032742} OEIS Foundation Inc., Entry A032742, \emph{Largest proper divisor of n}, \url{https://oeis.org/A032742}.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.
+\bibitem{Repo} J.~S.~Farland, \emph{OEISconjectures: Lean formalizations of settled OEIS conjectures}, \url{https://github.com/jkfarland-bot/OEISconjectures}.
+
+\end{thebibliography}
+\end{document}
