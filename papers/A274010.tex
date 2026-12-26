@@ -1,0 +1,67 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}{Hypothesis}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\lpf}{lpf}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\setlength{\emergencystretch}{3em}
+
+\title[OEIS A274010]{The Stechkin function equals $\tau(n)+\tau(n-1)-2$: a proof of the conjecture in OEIS A274010}
+\author{Joseph S. Farland}
+\address{Independent researcher}
+\urladdr{https://orcid.org/0009-0007-6809-804X}
+\date{26 December 2026}
+\subjclass[2020]{11A05, 11A25}
+\keywords{Stechkin function, divisor function, floor function, OEIS, Lean, formal verification}
+\begin{document}
+\begin{abstract}
+OEIS A274010 counts the $m$ with $2\le m\le n$ for which $\lfloor n(m-1)/m\rfloor$ is divisible by $m-1$. R.~Oudra conjectured in 2020 that this equals $\tau(n)+\tau(n-1)-2$. R.~Israel added a proof to the entry on 20 December 2026. We give an independent short proof, found on 18 December 2026, and a Lean~4 formalization.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+OEIS A274010~\cite{A274010} (the Boris Stechkin function) is
+\[ a(n)=\#\Bigl\{m:\ 2\le m\le n,\ (m-1)\ \Big|\ \Bigl\lfloor\frac{n(m-1)}{m}\Bigr\rfloor\Bigr\}. \]
+The entry records the conjecture (R.~Oudra, 2020) that $a(n)=\tau(n)+\tau(n-1)-2$ for $n\ge2$, where $\tau$ is the number of divisors. R.~Israel has since added a proof to the entry (20 December 2026). The proof below was found independently, two days earlier, and we record it together with a formal verification.
+\begin{theorem}\label{thm:main} For $n\ge2$, $a(n)=\tau(n)+\tau(n-1)-2$. \end{theorem}
+
+\section{Proof}
+Fix $2\le m\le n$ and write $n=qm+r$ with $0\le r<m$. Then
+\[ \frac{n(m-1)}{m}=q(m-1)+r-\frac rm, \]
+so $\lfloor n(m-1)/m\rfloor=q(m-1)$ if $r=0$, and $=q(m-1)+(r-1)$ if $r\ge1$. In the second case $0\le r-1<m-1$, so the floor is divisible by $m-1$ exactly when $r=1$. Hence $m$ is counted if and only if $r\in\{0,1\}$, that is, $m\mid n$ or $m\mid n-1$. For $m\ge2$ these cannot both hold. Counting the divisors $m\ge2$ of $n$ and of $n-1$ (all of which are $\le n$) gives $(\tau(n)-1)+(\tau(n-1)-1)$. For $n=2$, $\tau(1)=1$ and the formula gives $a(2)=1$, which is correct. \qed
+
+\section{Formal verification}\label{sec:lean}
+The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A274010.lean}. The main theorem is \texttt{A274010.a\_eq}: for $n\ge2$, $a(n)+2=\tau(n)+\tau(n-1)$.
+
+The proof uses no hypotheses beyond the Lean kernel and the standard axioms.
+
+\noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
+
+\section*{Statement on the use of AI}
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+
+\begin{thebibliography}{99}
+\bibitem{A274010} OEIS Foundation Inc., Entry A274010, \emph{Number of m with 2 <= m <= n such that floor(n(m-1)/m) is divisible by m-1 (Boris Stechkin function)}, \url{https://oeis.org/A274010}.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.
+\bibitem{Repo} J.~S.~Farland, \emph{OEISconjectures: Lean formalizations of settled OEIS conjectures}, \url{https://github.com/jkfarland-bot/OEISconjectures}.
+
+\end{thebibliography}
+\end{document}

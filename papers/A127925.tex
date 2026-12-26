@@ -1,0 +1,87 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}{Hypothesis}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\lpf}{lpf}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\setlength{\emergencystretch}{3em}
+
+\title[OEIS A127925]{Midpoint convex primes and the prime counting function: a proof of Ordowski's characterization in OEIS A127925}
+\author{Joseph S. Farland}
+\address{Independent researcher}
+\urladdr{https://orcid.org/0009-0007-6809-804X}
+\date{26 December 2026}
+\subjclass[2020]{11N05, 11A41}
+\keywords{midpoint convex primes, prime counting function, OEIS, Lean, formal verification}
+\begin{document}
+\begin{abstract}
+OEIS A127925 lists the primes $p_j$ with $2p_j<p_{j-i}+p_{j+i}$ for $1\le i\le j-1$ (McNew's midpoint convex primes). T.~Ordowski (2026) stated two characterizations in terms of $\pi$: (E) the terms are the $k>1$ with $2\pi(k)>\pi(k-m)+\pi(k+m)$ for all $0<m<k$, and the conjecture (C) that they are the $k>1$ for which $2\pi(k)=\pi(k-m)+\pi(k+m)$ has no solution $0<m<k$. We prove both, using Dusart's bounds for $\pi(x)$. The proof is formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $p_1=2,p_2=3,\dots$ be the primes. OEIS A127925~\cite{A127925} lists the primes $p=p_j$ ($j\ge2$) such that
+\[ 2p_j<p_{j-i}+p_{j+i}\qquad(i=1,\dots,j-1). \]
+McNew~\cite{McNew} calls them midpoint convex primes. T.~Ordowski (2026) stated, for $k>1$:
+\begin{itemize}
+\item[(E)] $k$ is in A127925 if and only if $2\pi(k)>\pi(k-m)+\pi(k+m)$ for every $0<m<k$;
+\item[(C)] (conjecture) $k$ is in A127925 if and only if $2\pi(k)=\pi(k-m)+\pi(k+m)$ has no solution with $0<m<k$.
+\end{itemize}
+\begin{theorem}\label{thm:main} Assume Hypothesis~\ref{hyp:D}. Then (E) and (C) hold for every $k>1$. \end{theorem}
+\begin{hypothesis}[Dusart~{\cite[Theorem~6.9]{Dusart10}}]\label{hyp:D} For $x\ge599$, $\pi(x)\ge\frac{x}{\log x}(1+\frac1{\log x})$; for $x>1$, $\pi(x)\le\frac{x}{\log x}(1+\frac{1.2762}{\log x})$. \end{hypothesis}
+
+\section{Proof}
+Fix $k>1$ and put $f(m)=\pi(k+m)+\pi(k-m)-2\pi(k)$ for $0\le m<k$. Then $f(0)=0$ and
+\[ f(m+1)-f(m)=[\,k+m+1\text{ prime}\,]-[\,k-m\text{ prime}\,]\in\{-1,0,1\}, \]
+so $f$ moves in unit steps and cannot jump over $0$.
+
+\begin{lemma}\label{lem:pi2x} $\pi(2x)<2\pi(x)$ for $x\ge 599$, and $\pi(2k-1)\le 2\pi(k)$ for all $k\ge2$, with strict inequality when $k\ge3$ is prime. \end{lemma}
+\begin{proof} For $x\ge599$ this follows from Hypothesis~\ref{hyp:D} by comparing $\frac{2x}{\log 2x}(1+\frac{1.2762}{\log 2x})$ with $\frac{2x}{\log x}(1+\frac1{\log x})$. For $k\ge599$ the second claim follows from the first, since $\pi(2k-1)\le\pi(2k)$; for $k<599$ it is a finite check (\texttt{native\_decide}). \end{proof}
+Lemma~\ref{lem:pi2x} gives $f(k-1)=\pi(2k-1)-2\pi(k)\le 0$, and $f(k-1)<0$ for prime $k\ge3$.
+
+\emph{Composite $k$.} Then $k$ is not in A127925. Also $f(1)=[\,k+1\text{ prime}\,]-[\,k\text{ prime}\,]=[\,k+1\text{ prime}\,]\ge0$, so (E) fails; and since $f(1)\ge0\ge f(k-1)$ and $f$ moves in unit steps, $f$ has a zero in $[1,k-1]$, so the condition in (C) fails. Both sides of (E) and (C) are false.
+
+\emph{Prime $k=p_j\ge3$.} Then $k+1$ is even, so $f(1)=-1$. Since $f$ moves in unit steps, $f$ has no zero on $[1,k-1]$ if and only if $f<0$ throughout. So the conditions of (C) and (E) coincide, and it remains to show that (E) characterizes A127925.
+
+If $2p_j\ge p_{j-i}+p_{j+i}$ for some $i$, take $m=p_j-p_{j-i}$. Then $p_j+m\ge p_{j+i}$, so $\pi(k+m)\ge j+i$, and $\pi(k-m)=j-i$, hence $f(m)\ge0$. Conversely, if $f(m)\ge0$ for some $0<m<k$, let $i=j-\pi(k-m)$. The case $\pi(k-m)=0$ would mean $m=k-1$, excluded since $f(k-1)<0$. Since $k-m<k=p_j$ we have $\pi(k-m)\le j-1$, so $1\le i\le j-1$; moreover $p_{j-i}\le k-m$, and $\pi(k+m)\ge 2j-(j-i)=j+i$ gives $p_{j+i}\le k+m$. Adding, $p_{j-i}+p_{j+i}\le 2k=2p_j$.
+
+\emph{$k=2$.} Here $m$ ranges over $\{1\}$, $f(1)=\pi(3)+\pi(1)-2\pi(2)=0$, and $2$ is not in A127925 (the data begin at $3$). \qed
+
+\section{Formal verification}\label{sec:lean}
+The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A127925.lean}. The main theorems are \texttt{A127925.ordowski\_E} and \texttt{A127925.ordowski\_C}, for every $k>1$.
+
+The proof uses the following published estimates, stated in Lean as named hypotheses of type \texttt{Prop} (never as axioms), so that every theorem that relies on them carries them as explicit assumptions:
+\begin{itemize}\item \texttt{DusartPiLower}: $(x/\log x)(1+1/\log x)\le\pi(x)$ for $x\ge599$; \item \texttt{DusartPiUpper}: $\pi(x)\le(x/\log x)(1+1.2762/\log x)$ for $x\ge2$.\end{itemize}
+
+\noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), one evaluation by \texttt{native\_decide} (\texttt{small\_ok}, the range $k<599$), and the two named hypotheses.
+The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
+
+\section*{Statement on the use of AI}
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+
+\begin{thebibliography}{99}
+\bibitem{A127925} OEIS Foundation Inc., Entry A127925, \emph{Primes prime(j) with 2 prime(j) < prime(j-i) + prime(j+i) for i = 1..j-1}, \url{https://oeis.org/A127925}.
+\bibitem{Dusart10} P.~Dusart, \emph{Estimates of some functions over primes without R.H.}, preprint, arXiv:1002.0442 (2010).
+\bibitem{McNew} N.~McNew, \emph{Convex hull of the prime number graph}, in: Combinatorial and Additive Number Theory II, Springer Proc. Math. Stat. 220, Springer, 2018.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.
+\bibitem{Repo} J.~S.~Farland, \emph{OEISconjectures: Lean formalizations of settled OEIS conjectures}, \url{https://github.com/jkfarland-bot/OEISconjectures}.
+
+\end{thebibliography}
+\end{document}

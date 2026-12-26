@@ -54,3 +54,7 @@ lake build
 ## License
 
 Apache 2.0, see `LICENSE`.
+
+## Companion papers
+
+The folder [`papers/`](papers/) holds a short LaTeX note (with PDF) for each entry, and an overview, ready to be uploaded together as one Zenodo record.

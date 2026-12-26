@@ -1,0 +1,71 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}{Hypothesis}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\lpf}{lpf}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\setlength{\emergencystretch}{3em}
+
+\title[OEIS A208895]{Neri's formula for the number of solutions of $x^2+y^2+z^2+t^2\equiv1\pmod n$ (OEIS A208895)}
+\author{Joseph S. Farland}
+\address{Independent researcher}
+\urladdr{https://orcid.org/0009-0007-6809-804X}
+\date{26 December 2026}
+\subjclass[2020]{11D79, 11A25}
+\keywords{quadratic congruences, Jordan totient, OEIS, Lean, formal verification}
+\begin{document}
+\begin{abstract}
+OEIS A208895 counts the solutions of $x^2+y^2+z^2+t^2\equiv1\pmod n$. G.~Neri conjectured in 2018 that $a(n)=\frac n3\sum_{d\mid 2n}d^2\mu(2n/d)$, that is $a(n)=nJ_2(2n)/3$ with $J_2$ the Jordan totient. We show that this follows from L.~T\'oth's formula $a(n)=n^3\prod_{p\mid n,\,p\text{ odd}}(1-p^{-2})$, which is recorded in the entry. The derivation is short; we record it with a Lean~4 formalization, taking T\'oth's theorem as a named hypothesis.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $a(n)$ be the number of $(x,y,z,t)\in(\Z/n\Z)^4$ with $x^2+y^2+z^2+t^2\equiv1\pmod n$ (OEIS A208895~\cite{A208895}). The entry records the conjecture (G.~Neri, 2018)
+\begin{conjecture} $a(n)=\dfrac n3\displaystyle\sum_{d\mid 2n}d^2\,\mu(2n/d)$, i.e.\ $a(n)=\dfrac{n\,J_2(2n)}{3}$. \end{conjecture}
+Here $J_2=\mathrm{id}^2*\mu$ is the Jordan totient. The entry also records a proved formula, due to L.~T\'oth~\cite{Toth}, in the multiplicative form given by A.~Eldar and P.~Bala.
+\begin{hypothesis}[T\'oth~\cite{Toth}]\label{hyp:T} For $n\ge1$, $a(n)=n^3\prod_{p\mid n,\ p\ \mathrm{odd}}\bigl(1-p^{-2}\bigr)$. \end{hypothesis}
+\begin{theorem}\label{thm:main} Assume Hypothesis~\ref{hyp:T}. Then for $n\ge1$, $a(n)=\frac n3\sum_{d\mid 2n}d^2\mu(2n/d)$. \end{theorem}
+The conjecture is thus a direct consequence of a formula already in the entry. We include it for completeness, since the entry still lists it as a conjecture.
+
+\section{Proof}
+The function $J_2=\mathrm{id}^2*\mu$ is multiplicative, and $J_2(p^k)=p^{2k}-p^{2k-2}=p^{2k}(1-p^{-2})$ for $k\ge1$. Hence $J_2(m)=m^2\prod_{p\mid m}(1-p^{-2})$. For $m=2n$, the prime $2$ always divides $m$, so
+\[ J_2(2n)=4n^2\cdot\Bigl(1-\frac14\Bigr)\prod_{p\mid n,\ p\ \mathrm{odd}}\Bigl(1-\frac1{p^2}\Bigr)=3n^2\prod_{p\mid n,\ p\ \mathrm{odd}}\Bigl(1-\frac1{p^2}\Bigr). \]
+Therefore $nJ_2(2n)/3=n^3\prod_{p\mid n,\,p\text{ odd}}(1-p^{-2})=a(n)$ by Hypothesis~\ref{hyp:T}. \qed
+
+\section{Formal verification}\label{sec:lean}
+The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A208895.lean}. The main theorems are \texttt{A208895.neri (hT : TothFormula)}, with the auxiliary identities \texttt{J\_eq\_G} ($J_2(m)=m^2\prod_{p\mid m}(1-p^{-2})$) and \texttt{neri\_identity}.
+
+The proof uses the following published estimate, stated in Lean as named hypotheses of type \texttt{Prop} (never as axioms), so that every theorem that relies on them carries them as explicit assumptions:
+\begin{itemize}\item \texttt{TothFormula}: for $n\ge1$, $a(n)=n^3\prod_{p\mid n,\,p\ne2}(1-1/p^2)$ in $\mathbb Q$ (Hypothesis~\ref{hyp:T}).\end{itemize}
+
+\noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) and the named hypothesis.
+The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
+
+\section*{Statement on the use of AI}
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+
+\begin{thebibliography}{99}
+\bibitem{A208895} OEIS Foundation Inc., Entry A208895, \emph{Number of solutions of x\textasciicircum{}2+y\textasciicircum{}2+z\textasciicircum{}2+t\textasciicircum{}2 == 1 (mod n)}, \url{https://oeis.org/A208895}.
+\bibitem{Toth} L.~T\'oth, \emph{Counting solutions of quadratic congruences in several variables revisited}, J. Integer Seq. \textbf{17} (2014), Article 14.11.6.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.
+\bibitem{Repo} J.~S.~Farland, \emph{OEISconjectures: Lean formalizations of settled OEIS conjectures}, \url{https://github.com/jkfarland-bot/OEISconjectures}.
+
+\end{thebibliography}
+\end{document}
