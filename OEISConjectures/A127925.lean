@@ -35,16 +35,6 @@ open OEIS
 
 local notation "π" => Nat.primeCounting
 
-/-- P. Dusart, arXiv:1002.0442 (2010), Theorem 6.9, (6.5), lower half:
-`π(x) ≥ (x / log x)(1 + 1/log x)` for `x ≥ 599`. -/
-def DusartPiLower : Prop :=
-  ∀ x : ℕ, 599 ≤ x → (x : ℝ) / Real.log x * (1 + 1 / Real.log x) ≤ π x
-
-/-- P. Dusart, arXiv:1002.0442 (2010), Theorem 6.9, (6.5), upper half:
-`π(x) ≤ (x / log x)(1 + 1.2762/log x)` for `x > 1`. -/
-def DusartPiUpper : Prop :=
-  ∀ x : ℕ, 2 ≤ x → (π x : ℝ) ≤ x / Real.log x * (1 + 1.2762 / Real.log x)
-
 /-! ## Basic facts about `π` -/
 
 lemma pc_def (x : ℕ) : π x = Nat.count Nat.Prime (x + 1) := rfl

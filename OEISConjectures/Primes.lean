@@ -96,6 +96,16 @@ def Dusart1999Lower : Prop :=
 def Dusart1999Upper : Prop :=
   ∀ k : ℕ, 39017 ≤ k → (prime k : ℝ) ≤ k * (Real.log k + Real.log (Real.log k) - 0.9484)
 
+/-- P. Dusart, arXiv:1002.0442 (2010), Theorem 6.9, (6.5), lower half:
+`π(x) ≥ (x / log x)(1 + 1/log x)` for `x ≥ 599`. -/
+def DusartPiLower : Prop :=
+  ∀ x : ℕ, 599 ≤ x → (x : ℝ) / Real.log x * (1 + 1 / Real.log x) ≤ Nat.primeCounting x
+
+/-- P. Dusart, arXiv:1002.0442 (2010), Theorem 6.9, (6.5), upper half:
+`π(x) ≤ (x / log x)(1 + 1.2762/log x)` for `x > 1`. -/
+def DusartPiUpper : Prop :=
+  ∀ x : ℕ, 2 ≤ x → (Nat.primeCounting x : ℝ) ≤ x / Real.log x * (1 + 1.2762 / Real.log x)
+
 /-! ## Elementary logarithm facts -/
 
 /-- `log y ≤ log x + (y - x)/x` for `0 < x`, `0 < y`. -/
