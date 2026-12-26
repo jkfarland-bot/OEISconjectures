@@ -52,6 +52,15 @@ The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite
 \noindent\emph{Trust base.} """ + p["trust"] + r"""
 The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
 """
+def ai_check(p):
+    """The sentence on what Lean checks, matched to the note's hypotheses and native_decide uses."""
+    s = r"it is checked mechanically by Lean"
+    s += r", relative to the hypotheses stated in Section~\ref{sec:lean}." if p.get("hyps") else "."
+    if r"native\_decide" in p.get("trust", ""):
+        s += r" The Lean kernel checks every step, except the finite computations evaluated by \texttt{native\_decide} that are listed there, which rely on Lean's compiler."
+    else:
+        s += r" The Lean kernel checks every step."
+    return s + p.get("ai_extra", "")
 import re as _re
 def _autocite(body, refs):
     for a in _re.findall(r"\\bibitem\{(A\d{6})\}", refs):
@@ -80,8 +89,9 @@ def render(p):
 \maketitle
 """ + p["body"] + lean_section(p) + r"""
 \section*{Statement on the use of AI}
-The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step, except the finite computations evaluated by \texttt{native\_decide} that are listed there, which rely on Lean's compiler.
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: """ + ai_check(p) + r"""
 
+\nocite{OEIS}
 \begin{thebibliography}{99}
 """ + p.get("refs", "") + COMMON_REFS + r"""
 \end{thebibliography}

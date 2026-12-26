@@ -57,10 +57,11 @@ The proof uses the following published estimate. It is stated in Lean as a named
 The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
 
 \section*{Statement on the use of AI}
-The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step, except the finite computations evaluated by \texttt{native\_decide} that are listed there, which rely on Lean's compiler.
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step.
 
+\nocite{OEIS}
 \begin{thebibliography}{99}
-\bibitem{A071561} OEIS Foundation Inc., Entry A071561, \emph{Numbers with no middle divisors (cf. A071090).}, \url{https://oeis.org/A071561}.
+\bibitem{A071561} OEIS Foundation Inc., Entry A071561, \emph{Numbers with no middle divisors (cf. A071090)}, \url{https://oeis.org/A071561}.
 \bibitem{Erdos55} P.~Erd\H{o}s, \emph{Some remarks on number theory}, Riveon Lematematika \textbf{9} (1955), 45--48 (in Hebrew).
 \bibitem{Ford08} K.~Ford, \emph{The distribution of integers with a divisor in a given interval}, Ann. of Math. (2) \textbf{168} (2008), 367--433.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.

@@ -26,14 +26,14 @@ Suppose $x_1\ne x_2$. Then $0<|x_1-x_2|<p$, so $p\nmid x_1-x_2$, and $p\mid x_1+
 PAPERS.append(dict(name="A343974", file="A343974", msc="11P32, 11A41",
  kw="Goldbach representations, congruences",
  title=r"Disjoint Goldbach prime sets for $k$ and $k+2$: one inclusion of the conjectured description of OEIS A343974",
- abstract=r"""OEIS A343974 lists the even $k$ such that no prime occurs both in a representation of $k$ and in a representation of $k+2$ as a sum of two odd primes. The entry conjectures that the terms are exactly the $k\equiv2\pmod 6$ with $k-3$ not prime (an unsigned comment in the entry of G.~Kalogeropoulos, 2021; H.~Pfoertner gave the equivalent formula $a(n)=6\,\mathrm{A046953}(n)+2$). We prove one of the two inclusions: every $k\equiv2\pmod6$ with $k-3$ not prime is a term. The proof is a mod-3 argument and is formalized in Lean~4. We also note that no $k\equiv 2\pmod 6$, $k\ge8$, with $k-3$ prime is a term. What remains open is exactly that no term is $\equiv 0$ or $4\pmod 6$.""",
+ abstract=r"""OEIS A343974 lists the even $k$ such that no prime occurs both in a representation of $k$ and in a representation of $k+2$ as a sum of two odd primes. The entry records the conjecture that every term is $\equiv2\pmod 6$ with $k-3$ not prime (an unsigned comment in the entry of G.~Kalogeropoulos, 2021), and H.~Pfoertner's conjectured formula $a(n)=6\,\mathrm{A046953}(n)+2$ says that the terms are exactly these numbers. We prove the inclusion not covered by the comment: every $k\equiv2\pmod6$, $k\ge8$, with $k-3$ not prime is a term. The proof is a mod-3 argument and is formalized in Lean~4. We also note that no $k\equiv 2\pmod 6$, $k\ge8$, with $k-3$ prime is a term. What remains open is exactly that no term is $\equiv 0$ or $4\pmod 6$.""",
  body=r"""
 \section{Introduction}
 For even $k$ let $G(k)$ be the set of primes $s$ such that $s$ and $k-s$ are both odd primes. OEIS A343974~\cite{A343974} (G.~Kalogeropoulos, 2021) lists the even $k$ with $G(k)\cap G(k+2)=\emptyset$; its data begin at $38$, so the degenerate values $k=0,2,4$, for which $G(k)=\emptyset$, are not counted. The entry records, as an unsigned comment, the conjecture that $a(n)\equiv2\pmod6$ with $a(n)-3$ not prime; H.~Pfoertner (2021) added the conjectured formula $a(n)=6\,b(n)+2$, where $b$ is A046953 (the $m$ with $6m-1$ composite). Together they say:
 \begin{conjecture} A343974 is the set of $k\equiv 2\pmod 6$, $k\ge8$, such that $k-3$ is not prime. \end{conjecture}
 We prove one inclusion, which is not the one the entry calls a conjecture in words: the entry's comment says that every term has the stated form, and that direction stays open.
-\begin{theorem}\label{thm:main} If $k\equiv2\pmod6$ and $k-3$ is not prime, then $G(k)\cap G(k+2)=\emptyset$, so $k$ is in A343974. \end{theorem}
-(The theorem holds for $k=2$ in the literal sense, both sets being empty.) For $k=8,14,\dots,32$ the number $k-3$ is prime, so the first instance is $k=38$, the first term of the sequence. The converse inclusion, that every term is $\equiv2\pmod 6$ with $k-3$ composite, is not proved here. Its open part (see the remark below) is that $G(k)\cap G(k+2)\neq\emptyset$ for every even $k\ge6$ with $k\equiv0$ or $4\pmod6$, a statement of Goldbach type.
+\begin{theorem}\label{thm:main} If $k\equiv2\pmod6$ and $k-3$ is not prime, then $G(k)\cap G(k+2)=\emptyset$. Hence every such $k\ge8$ is in A343974. \end{theorem}
+(The emptiness statement also holds for $k=2$, both sets being empty; the Lean theorem is stated for all $k$ in this literal sense.) For $k=8,14,\dots,32$ the number $k-3$ is prime, so the first instance is $k=38$, the first term of the sequence. The converse inclusion, that every term is $\equiv2\pmod 6$ with $k-3$ composite, is not proved here. Its open part (see the remark below) is that $G(k)\cap G(k+2)\neq\emptyset$ for every even $k\ge6$ with $k\equiv0$ or $4\pmod6$, a statement of Goldbach type.
 
 \section{Proof}
 Suppose $s\in G(k)\cap G(k+2)$. Then $s$, $k-s$ and $k+2-s$ are all prime. Modulo $3$, with $k\equiv2$, these three numbers are $s$, $2-s$ and $1-s$. One of them is $\equiv0\pmod 3$: $s$ itself if $s\equiv0$, $1-s$ if $s\equiv1$, and $2-s$ if $s\equiv2$. A prime divisible by $3$ equals $3$.
@@ -44,13 +44,13 @@ Suppose $s\in G(k)\cap G(k+2)$. Then $s$, $k-s$ and $k+2-s$ are all prime. Modul
 So no such $s$ exists. \qed
 \begin{remark} The argument shows that for $k\equiv2\pmod6$ the only possible common prime is $s=3$ or $s=k-3$. Conversely, if $k\equiv 2\pmod 6$, $k\ge8$, and $k-3$ is prime, then $s=k-3$ is a common prime, since $k-s=3$ and $(k+2)-s=5$ are prime; so $k$ is not a term. (This easy direction is not formalized.) Hence, for $k\equiv2\pmod6$ and $k\ge8$, $k$ is a term if and only if $k-3$ is not prime. The remaining part of the conjecture is that no even $k\ge6$ with $k\equiv 0$ or $4\pmod 6$ is a term. There the mod-3 obstruction disappears. \end{remark}
 """,
- thms=r"\texttt{A343974.mem\_of\_mod\_six}. The underlying mod-3 lemma (a common prime must be $3$ or $k-3$) also appears in the repository \texttt{GoldbachObservations}, file \texttt{Lattice.lean}", hyps="", trust=STD,
+ thms=r"\texttt{A343974.mem\_of\_mod\_six}", hyps="", trust=STD,
  refs=oeis("A343974", "Numbers k such that the sets of primes in the Goldbach partitions of k and k+2 are disjoint") + "\n" + oeis("A046953", "Numbers m such that 6m-1 is composite")))
 
 PAPERS.append(dict(name="A379288", file="A379288", msc="11A25, 05A17",
  kw="divisors, 2-dense sublists, symmetric representation of sigma",
- title=r"Heads of 2-dense sublists of divisors: proofs of Pol's conjectures in OEIS A379288, A239657, A243982",
- abstract=r"""Call a divisor $p$ of $n$ a head if it exceeds twice every smaller divisor of $n$. The heads are the smallest elements of the 2-dense sublists of divisors of $n$. We show that the heads of $n$ are exactly the odd divisors $e$ of $n$ such that no divisor $j$ of $n$ satisfies $j<e<2j$, i.e.\ row $n$ of OEIS A379288. This proves Conjectures 2, 3 and 4 of A379288 (O.~E.~Pol) and, with Sylvester's classical count of partitions into consecutive parts, the conjecture in A239657. Combined with H.~Hoft's theorem that the rows of A379288 have length A237271$(n)$, it also gives the conjectures in A243982, Conjectures 2 and 3 of A237271, and Conjectures 3 and 4 of A239663. The unconditional parts are formalized in Lean~4; Hoft's theorem is not.""",
+ title=r"Heads of 2-dense sublists of divisors: Pol's conjectures in OEIS A379288 and A239657, and consequences for A237271, A239663, A243982",
+ abstract=r"""Call a divisor $p$ of $n$ a head if it exceeds twice every smaller divisor of $n$. The heads are the smallest elements of the 2-dense sublists of divisors of $n$. We show that the heads of $n$ are exactly the odd divisors $e$ of $n$ such that no divisor $j$ of $n$ satisfies $j<e<2j$, i.e.\ row $n$ of OEIS A379288. This proves Conjectures 2, 3 and 4 of A379288 (O.~E.~Pol) and, with Sylvester's classical count of partitions into consecutive parts, the conjecture in A239657. Combined with H.~Hoft's theorem that the rows of A379288 have length A237271$(n)$, it also gives the conjecture in A243982, Conjectures 2 and 3 of A237271, and Conjectures 3 and 4 of A239663. The unconditional parts are formalized in Lean~4; Hoft's theorem is not.""",
  body=r"""
 \section{Introduction}
 Let $1=d_1<d_2<\dots<d_\tau=n$ be the divisors of $n$. A \emph{2-dense sublist} is a maximal run $d_i,\dots,d_j$ of consecutive divisors with $d_{l+1}\le 2d_l$ for $i\le l<j$. Call a divisor $p$ a \emph{head} if $p>2d$ for every divisor $d<p$ of $n$, equivalently if $p=1$ or $p>2d'$ for the divisor $d'$ immediately before $p$. The heads are exactly the first elements of the 2-dense sublists.
@@ -81,7 +81,7 @@ Let $h(n)$ be the number of heads. Since each 2-dense sublist has exactly one he
 \item A243982: A243982$(n)=\tau(n)-$A237271$(n)=\tau(n)-h(n)$ is the number of divisors $r$ with $r\le 2\cdot$(previous divisor), since these are exactly the divisors that are not heads.
 \item A239663, Conjectures 3 and 4: A239663$(n)$, the least $k$ with A237271$(k)=n$, is the least $k$ with $n$ 2-dense sublists, equivalently with $n$ heads.
 \end{itemize}
-These depend on Hoft's theorem, which is not formalized here. The Lean theorem \texttt{a243982} proves only the identity $\tau(n)-h(n)=\#\{\text{non-heads}\}$. \end{remark}
+These depend on Hoft's theorem, which is not formalized here. The Lean theorem \texttt{a243982} proves only the identity $\tau(n)-h(n)=\#\{\text{non-heads}\}$. For A237271 Conjecture~2, the entry also links a Lean file from AlphaProof Nexus~\cite{APN}; it defines A237271$(n)$ by a divisor formula rather than by the symmetric representation of $\sigma(n)$, and proves that this formula counts the 2-dense sublists, using the same parity observation as Theorem~\ref{thm:main}. It does not replace Hoft's theorem. \end{remark}
 """,
  thms_plural=True,
  thms=r"\texttt{heads\_eq\_row} (Theorem~\ref{thm:main}), \texttt{conj4}, \texttt{a239657} (in the form with $\mathrm{od}(n)$; Sylvester's theorem is not formalized), and the identity \texttt{a243982}, all in namespace \texttt{A379288}. The Lean code does not define 2-dense sublists; it works with heads directly",
@@ -92,7 +92,9 @@ These depend on Hoft's theorem, which is not formalized here. The Lean theorem \
    oeis("A243982"),
    oeis("A239663"),
    oeis("A005279","Numbers having divisors d, e with d < e < 2d"),
-   oeis("A001227","Number of odd divisors of n")])))
+   oeis("A001227","Number of odd divisors of n"),
+   r"\bibitem{APN} Google DeepMind, \emph{AlphaProof Nexus: A237271 Lean file}, 2026, \url{https://github.com/google-deepmind/alphaproof-nexus-results/blob/main/APNOutputs/OEIS/oeis_a237271_conjecture_2.lean} (linked from A237271)."]),
+ ai_extra=r" The consequences of Hoft's theorem listed at the end of Section~3, and item~3 of Corollary~\ref{cor}, which uses Sylvester's theorem, are checked only up to those theorems, which are not formalized."))
 
 PAPERS.append(dict(name="A394399", file="A394399", msc="11A25, 11A41",
  kw="sum of divisors, twin primes",

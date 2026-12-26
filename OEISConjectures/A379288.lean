@@ -147,7 +147,7 @@ theorem conj4 {n : ℕ} (hn : n ≠ 0) :
     obtain ⟨j, hj, hje, hej⟩ := he.2
     exact ⟨j, hj, e, (mem_filter.1 he.1).1, hje, hej⟩
 
-/-- **A243982 conjecture** (complement form). `τ(n)` minus the number of heads is the number of divisors
+/-- **A243982 identity** (complement form; the A243982 conjecture itself also needs Hoft's theorem). `τ(n)` minus the number of heads is the number of divisors
 `r` that are at most twice some smaller divisor (i.e. not greater than twice the previous divisor). -/
 theorem a243982 (n : ℕ) :
     n.divisors.card - (heads n).card =

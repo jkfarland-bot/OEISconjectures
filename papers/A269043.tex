@@ -60,8 +60,9 @@ The command \texttt{\#print axioms} confirms this. The repository builds with \t
 \section*{Statement on the use of AI}
 The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step, except the finite computations evaluated by \texttt{native\_decide} that are listed there, which rely on Lean's compiler.
 
+\nocite{OEIS}
 \begin{thebibliography}{99}
-\bibitem{A269043} OEIS Foundation Inc., Entry A269043, \emph{a(n) is the number of distinct values that can be expressed as prime(n+k) + prime(n-k) in at least 2 different ways.}, \url{https://oeis.org/A269043}.
+\bibitem{A269043} OEIS Foundation Inc., Entry A269043, \emph{a(n) is the number of distinct values that can be expressed as prime(n+k) + prime(n-k) in at least 2 different ways}, \url{https://oeis.org/A269043}.
 \bibitem{Dusart99} P.~Dusart, \emph{The $k$th prime is greater than $k(\ln k+\ln\ln k-1)$ for $k\ge 2$}, Math. Comp. \textbf{68} (1999), 411--415.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.

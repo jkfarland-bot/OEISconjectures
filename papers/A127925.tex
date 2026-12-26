@@ -74,8 +74,9 @@ The command \texttt{\#print axioms} confirms this. The repository builds with \t
 \section*{Statement on the use of AI}
 The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step, except the finite computations evaluated by \texttt{native\_decide} that are listed there, which rely on Lean's compiler.
 
+\nocite{OEIS}
 \begin{thebibliography}{99}
-\bibitem{A127925} OEIS Foundation Inc., Entry A127925, \emph{Primes p such that 2p < prime(k-i) + prime(k+i) for i=1..k-1, where p=prime(k).}, \url{https://oeis.org/A127925}.
+\bibitem{A127925} OEIS Foundation Inc., Entry A127925, \emph{Primes p such that 2p < prime(k-i) + prime(k+i) for i=1..k-1, where p=prime(k)}, \url{https://oeis.org/A127925}.
 \bibitem{Dusart10} P.~Dusart, \emph{Estimates of some functions over primes without R.H.}, preprint, arXiv:1002.0442 (2010).
 \bibitem{McNew15} N.~McNew, \emph{Popular values of the largest prime divisor function}, corrected version, November 2015, p.~16 (cited in A127925).
 \bibitem{McNew} N.~McNew, \emph{The convex hull of the prime number graph}, in: J.~Pintz and M.~Th.~Rassias (eds.), Irregularities in the Distribution of Prime Numbers, Springer, Cham, 2018, \url{https://doi.org/10.1007/978-3-319-92777-0_7}.

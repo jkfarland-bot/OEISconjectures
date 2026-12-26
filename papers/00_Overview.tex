@@ -32,7 +32,7 @@
 \keywords{OEIS, conjectures, Lean, formal verification}
 \begin{document}
 \begin{abstract}
-This collection contains nineteen short companion notes on conjectures recorded in twenty-three entries of the On-Line Encyclopedia of Integer Sequences. The conjectures are proved, with these exceptions: for A343974 one of the two inclusions is proved; the conjectured limit $4/3$ in A071561 is shown to be false (the limit is $1$); and the conjecture in A243982 (with further conjectures in A237271 and A239663) is derived from H.~Hoft's published proof of A379288 Conjecture~1, which is not formalized. All other results are formalized in Lean~4 with Mathlib in a public repository. This overview lists the results, explains the conventions shared by all notes, and describes the trust base of the formal proofs.
+This collection contains nineteen short companion notes on conjectures recorded in twenty-five entries of the On-Line Encyclopedia of Integer Sequences. The conjectures are proved, with these exceptions: for A343974 one of the two inclusions is proved; the conjectured limit $4/3$ in A071561 is shown to be false (the limit is $1$); and the conjecture in A243982 (with further conjectures in A237271 and A239663) is derived from H.~Hoft's published proof of A379288 Conjecture~1, which is not formalized. All other results are formalized in Lean~4 with Mathlib in a public repository; for A239657 the formal proof covers the form with the number of odd divisors, and the classical theorem of Sylvester that links it to partitions into consecutive parts is not formalized. This overview lists the results, explains the conventions shared by all notes, and describes the trust base of the formal proofs.
 \end{abstract}
 \maketitle
 
@@ -69,7 +69,7 @@ A269043 & Lagneau (2016) & $a(n)>0$ for $n>3$ & Proved & Dusart 1999 \\
 A270361 & Forberg (2016) & at most one $q<p$ with $pq-1=\square$ & Proved & none \\
 A274010 & Oudra (2020) & $a(n)=\tau(n)+\tau(n-1)-2$ & Proved (also Israel, 2026) & none \\
 A288966 & Oudra (2024) & $a(n)=n+\lpf(n)-n/\lpf(n)-1$ & Proved & none \\
-A343974 & Kalogero\-poulos; Pfoertner (2021) & terms $=\{k\equiv2\ (6):\ k-3\text{ not prime}\}$ & One inclusion & none \\
+A343974 & Kalogero\-poulos; Pfoertner (2021) & terms $=\{k\ge8,\ k\equiv2\ (6):\ k-3\text{ not prime}\}$ & One inclusion & none \\
 A379288 & Pol & Conjectures 2--4 (2-dense sublists) & Proved & none \\
 A239657 & Pol (2025) & odd divisors with $d<m<2d$, via 2-dense sublists & Proved & Sylvester (classical), not for\-malized \\
 A243982 & Pol (2025) & $\tau(n)-\mathrm{A237271}(n)$ via divisors & Proved, given Hoft & Hoft (A379288 Conj.~1), not formalized \\

@@ -70,8 +70,9 @@ The command \texttt{\#print axioms} confirms this. The repository builds with \t
 \section*{Statement on the use of AI}
 The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step, except the finite computations evaluated by \texttt{native\_decide} that are listed there, which rely on Lean's compiler.
 
+\nocite{OEIS}
 \begin{thebibliography}{99}
-\bibitem{A033955} OEIS Foundation Inc., Entry A033955, \emph{Sum of the remainders when the n-th prime is divided by primes up to the (n-1)-th prime.}, \url{https://oeis.org/A033955}.
+\bibitem{A033955} OEIS Foundation Inc., Entry A033955, \emph{Sum of the remainders when the n-th prime is divided by primes up to the (n-1)-th prime}, \url{https://oeis.org/A033955}.
 \bibitem{S76} L.~Schoenfeld, \emph{Sharper bounds for the Chebyshev functions $\theta(x)$ and $\psi(x)$. II}, Math. Comp. \textbf{30} (1976), 337--360.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.

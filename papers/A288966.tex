@@ -63,12 +63,13 @@ The formal proof uses no hypotheses.
 The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
 
 \section*{Statement on the use of AI}
-The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step, except the finite computations evaluated by \texttt{native\_decide} that are listed there, which rely on Lean's compiler.
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean. The Lean kernel checks every step.
 
+\nocite{OEIS}
 \begin{thebibliography}{99}
-\bibitem{A288966} OEIS Foundation Inc., Entry A288966, \emph{a(n) = the number of iterations the ``HyperbolaTiles'' algorithm takes to factorize n.}, \url{https://oeis.org/A288966}.
-\bibitem{A020639} OEIS Foundation Inc., Entry A020639, \emph{Lpf(n): least prime dividing n (when n > 1); a(1) = 1. Or, smallest prime factor of n, or smallest prime divisor of n.}, \url{https://oeis.org/A020639}.
-\bibitem{A032742} OEIS Foundation Inc., Entry A032742, \emph{a(1) = 1; for n > 1, a(n) = largest proper divisor of n (that is, for n>1, maximum divisor d of n in range 1 <= d < n).}, \url{https://oeis.org/A032742}.
+\bibitem{A288966} OEIS Foundation Inc., Entry A288966, \emph{a(n) = the number of iterations the ``HyperbolaTiles'' algorithm takes to factorize n}, \url{https://oeis.org/A288966}.
+\bibitem{A020639} OEIS Foundation Inc., Entry A020639, \emph{Lpf(n): least prime dividing n (when n > 1); a(1) = 1. Or, smallest prime factor of n, or smallest prime divisor of n}, \url{https://oeis.org/A020639}.
+\bibitem{A032742} OEIS Foundation Inc., Entry A032742, \emph{a(1) = 1; for n > 1, a(n) = largest proper divisor of n (that is, for n>1, maximum divisor d of n in range 1 <= d < n)}, \url{https://oeis.org/A032742}.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
 \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.

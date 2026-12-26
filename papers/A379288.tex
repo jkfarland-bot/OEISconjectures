@@ -21,7 +21,7 @@
 \newcommand{\R}{\mathbb{R}}
 \setlength{\emergencystretch}{3em}
 
-\title[OEIS A379288]{Heads of 2-dense sublists of divisors: proofs of Pol's conjectures in OEIS A379288, A239657, A243982}
+\title[OEIS A379288]{Heads of 2-dense sublists of divisors: Pol's conjectures in OEIS A379288 and A239657, and consequences for A237271, A239663, A243982}
 \author{Joseph S. Farland}
 \address{Independent researcher}
 \urladdr{https://orcid.org/0009-0007-6809-804X}
@@ -30,7 +30,7 @@
 \keywords{divisors, 2-dense sublists, symmetric representation of sigma, OEIS, Lean, formal verification}
 \begin{document}
 \begin{abstract}
-Call a divisor $p$ of $n$ a head if it exceeds twice every smaller divisor of $n$. The heads are the smallest elements of the 2-dense sublists of divisors of $n$. We show that the heads of $n$ are exactly the odd divisors $e$ of $n$ such that no divisor $j$ of $n$ satisfies $j<e<2j$, i.e.\ row $n$ of OEIS A379288. This proves Conjectures 2, 3 and 4 of A379288 (O.~E.~Pol) and, with Sylvester's classical count of partitions into consecutive parts, the conjecture in A239657. Combined with H.~Hoft's theorem that the rows of A379288 have length A237271$(n)$, it also gives the conjectures in A243982, Conjectures 2 and 3 of A237271, and Conjectures 3 and 4 of A239663. The unconditional parts are formalized in Lean~4; Hoft's theorem is not.
+Call a divisor $p$ of $n$ a head if it exceeds twice every smaller divisor of $n$. The heads are the smallest elements of the 2-dense sublists of divisors of $n$. We show that the heads of $n$ are exactly the odd divisors $e$ of $n$ such that no divisor $j$ of $n$ satisfies $j<e<2j$, i.e.\ row $n$ of OEIS A379288. This proves Conjectures 2, 3 and 4 of A379288 (O.~E.~Pol) and, with Sylvester's classical count of partitions into consecutive parts, the conjecture in A239657. Combined with H.~Hoft's theorem that the rows of A379288 have length A237271$(n)$, it also gives the conjecture in A243982, Conjectures 2 and 3 of A237271, and Conjectures 3 and 4 of A239663. The unconditional parts are formalized in Lean~4; Hoft's theorem is not.
 \end{abstract}
 \maketitle
 
@@ -63,7 +63,7 @@ Let $h(n)$ be the number of heads. Since each 2-dense sublist has exactly one he
 \item A243982~\cite{A243982}: A243982$(n)=\tau(n)-$A237271$(n)=\tau(n)-h(n)$ is the number of divisors $r$ with $r\le 2\cdot$(previous divisor), since these are exactly the divisors that are not heads.
 \item A239663~\cite{A239663}, Conjectures 3 and 4: A239663$(n)$, the least $k$ with A237271$(k)=n$, is the least $k$ with $n$ 2-dense sublists, equivalently with $n$ heads.
 \end{itemize}
-These depend on Hoft's theorem, which is not formalized here. The Lean theorem \texttt{a243982} proves only the identity $\tau(n)-h(n)=\#\{\text{non-heads}\}$. \end{remark}
+These depend on Hoft's theorem, which is not formalized here. The Lean theorem \texttt{a243982} proves only the identity $\tau(n)-h(n)=\#\{\text{non-heads}\}$. For A237271 Conjecture~2, the entry also links a Lean file from AlphaProof Nexus~\cite{APN}; it defines A237271$(n)$ by a divisor formula rather than by the symmetric representation of $\sigma(n)$, and proves that this formula counts the 2-dense sublists, using the same parity observation as Theorem~\ref{thm:main}. It does not replace Hoft's theorem. \end{remark}
 
 \section{Formal verification}\label{sec:lean}
 The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A379288.lean}. The main theorems are \texttt{heads\_eq\_row} (Theorem~\ref{thm:main}), \texttt{conj4}, \texttt{a239657} (in the form with $\mathrm{od}(n)$; Sylvester's theorem is not formalized), and the identity \texttt{a243982}, all in namespace \texttt{A379288}. The Lean code does not define 2-dense sublists; it works with heads directly.
@@ -74,16 +74,18 @@ The formal proof uses no hypotheses.
 The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
 
 \section*{Statement on the use of AI}
-The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step, except the finite computations evaluated by \texttt{native\_decide} that are listed there, which rely on Lean's compiler.
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean. The Lean kernel checks every step. The consequences of Hoft's theorem listed at the end of Section~3, and item~3 of Corollary~\ref{cor}, which uses Sylvester's theorem, are checked only up to those theorems, which are not formalized.
 
+\nocite{OEIS}
 \begin{thebibliography}{99}
-\bibitem{A379288} OEIS Foundation Inc., Entry A379288, \emph{Irregular triangle read by rows in which row n lists the odd divisors of n excluding odd divisors e for which there exists another divisor j with j < e < 2*j.}, \url{https://oeis.org/A379288}.
-\bibitem{A237271} OEIS Foundation Inc., Entry A237271, \emph{Number of parts in the symmetric representation of sigma(n).}, \url{https://oeis.org/A237271}.
-\bibitem{A239657} OEIS Foundation Inc., Entry A239657, \emph{Number of odd divisors m of n such that there is a divisor d of n with d < m < 2*d.}, \url{https://oeis.org/A239657}.
-\bibitem{A243982} OEIS Foundation Inc., Entry A243982, \emph{Number of divisors of n minus the number of parts in the symmetric representation of sigma(n).}, \url{https://oeis.org/A243982}.
-\bibitem{A239663} OEIS Foundation Inc., Entry A239663, \emph{a(n) is the smallest number k such that the symmetric representation of sigma(k) has n parts.}, \url{https://oeis.org/A239663}.
-\bibitem{A005279} OEIS Foundation Inc., Entry A005279, \emph{Numbers having divisors d, e with d < e < 2*d.}, \url{https://oeis.org/A005279}.
-\bibitem{A001227} OEIS Foundation Inc., Entry A001227, \emph{Number of odd divisors of n.}, \url{https://oeis.org/A001227}.
+\bibitem{A379288} OEIS Foundation Inc., Entry A379288, \emph{Irregular triangle read by rows in which row n lists the odd divisors of n excluding odd divisors e for which there exists another divisor j with j < e < 2*j}, \url{https://oeis.org/A379288}.
+\bibitem{A237271} OEIS Foundation Inc., Entry A237271, \emph{Number of parts in the symmetric representation of sigma(n)}, \url{https://oeis.org/A237271}.
+\bibitem{A239657} OEIS Foundation Inc., Entry A239657, \emph{Number of odd divisors m of n such that there is a divisor d of n with d < m < 2*d}, \url{https://oeis.org/A239657}.
+\bibitem{A243982} OEIS Foundation Inc., Entry A243982, \emph{Number of divisors of n minus the number of parts in the symmetric representation of sigma(n)}, \url{https://oeis.org/A243982}.
+\bibitem{A239663} OEIS Foundation Inc., Entry A239663, \emph{a(n) is the smallest number k such that the symmetric representation of sigma(k) has n parts}, \url{https://oeis.org/A239663}.
+\bibitem{A005279} OEIS Foundation Inc., Entry A005279, \emph{Numbers having divisors d, e with d < e < 2*d}, \url{https://oeis.org/A005279}.
+\bibitem{A001227} OEIS Foundation Inc., Entry A001227, \emph{Number of odd divisors of n}, \url{https://oeis.org/A001227}.
+\bibitem{APN} Google DeepMind, \emph{AlphaProof Nexus: A237271 Lean file}, 2026, \url{https://github.com/google-deepmind/alphaproof-nexus-results/blob/main/APNOutputs/OEIS/oeis_a237271_conjecture_2.lean} (linked from A237271).
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
 \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.

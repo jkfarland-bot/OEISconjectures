@@ -3,6 +3,6 @@
 One short note per settled conjecture, plus `00_Overview` (which has a table of all results). Each note states the conjecture, gives the proof, and points to its Lean file in `OEISConjectures/`.
 
 - `*.tex`, `*.pdf`: the notes. Each one compiles on its own with `pdflatex` (run it twice).
-- `src/`: the Python generator behind the per-entry notes (`python3 src/gen.py OUTDIR`). OEIS entry names in the bibliographies come verbatim from `src/oeis_names.json` (fetched 27 Dec 2026). `00_Overview.tex` was edited by hand.
+- `src/`: the Python generator behind the per-entry notes (`python3 src/gen.py OUTDIR`). OEIS entry names in the bibliographies come verbatim from `src/oeis_names.json` (fetched 26 Dec 2026). `00_Overview.tex` was edited by hand.
 
-Revision of 27 Dec 2026: corrections after two independent readings (attributions in A074766, A343974 and others; the A343974 mod-3 step; the scope of what A379288 proves without Hoft's theorem; trust-base wording for the `native_decide` notes; the remark about Mathlib's prime number theorem; verbatim OEIS titles).
+Revision of 26 Dec 2026: corrections after two independent readings and a second reading (attributions in A074766, A343974 and others; the A343974 mod-3 step; the scope of what A379288 proves without Hoft's theorem; trust-base wording for the `native_decide` notes; the remark about Mathlib's prime number theorem; verbatim OEIS titles).

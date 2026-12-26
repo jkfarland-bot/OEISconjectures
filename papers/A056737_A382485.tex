@@ -72,11 +72,12 @@ The proof uses the following published estimate. It is stated in Lean as a named
 The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
 
 \section*{Statement on the use of AI}
-The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step, except the finite computations evaluated by \texttt{native\_decide} that are listed there, which rely on Lean's compiler.
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step.
 
+\nocite{OEIS}
 \begin{thebibliography}{99}
-\bibitem{A056737} OEIS Foundation Inc., Entry A056737, \emph{Minimum nonnegative integer m such that n = k*(k+m) for some positive integer k.}, \url{https://oeis.org/A056737}.
-\bibitem{A382485} OEIS Foundation Inc., Entry A382485, \emph{a(n) = ceiling(n/d\textasciicircum{}2) where d is the largest divisor of n which is not greater than the square root of n.}, \url{https://oeis.org/A382485}.
+\bibitem{A056737} OEIS Foundation Inc., Entry A056737, \emph{Minimum nonnegative integer m such that n = k*(k+m) for some positive integer k}, \url{https://oeis.org/A056737}.
+\bibitem{A382485} OEIS Foundation Inc., Entry A382485, \emph{a(n) = ceiling(n/d\textasciicircum{}2) where d is the largest divisor of n which is not greater than the square root of n}, \url{https://oeis.org/A382485}.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
 \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.

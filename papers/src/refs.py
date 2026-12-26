@@ -16,4 +16,4 @@ def _esc(t):
     return "".join(out)
 def oeis(a, title=None):
     """Bibliography item for an OEIS entry, with the entry's name copied verbatim (fetched 27 Dec 2026)."""
-    return r"\bibitem{" + a + r"} OEIS Foundation Inc., Entry " + a + r", \emph{" + _esc(_NAMES[a]) + r"}, \url{https://oeis.org/" + a + r"}."
+    return r"\bibitem{" + a + r"} OEIS Foundation Inc., Entry " + a + r", \emph{" + _esc(_NAMES[a].rstrip(".")) + r"}, \url{https://oeis.org/" + a + r"}."

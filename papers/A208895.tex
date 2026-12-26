@@ -57,10 +57,11 @@ The proof uses the following published theorem. It is stated in Lean as a named 
 The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
 
 \section*{Statement on the use of AI}
-The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step, except the finite computations evaluated by \texttt{native\_decide} that are listed there, which rely on Lean's compiler.
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step.
 
+\nocite{OEIS}
 \begin{thebibliography}{99}
-\bibitem{A208895} OEIS Foundation Inc., Entry A208895, \emph{Number of non-congruent solutions to x\textasciicircum{}2 + y\textasciicircum{}2 + z\textasciicircum{}2 + t\textasciicircum{}2 == 1 (mod n).}, \url{https://oeis.org/A208895}.
+\bibitem{A208895} OEIS Foundation Inc., Entry A208895, \emph{Number of non-congruent solutions to x\textasciicircum{}2 + y\textasciicircum{}2 + z\textasciicircum{}2 + t\textasciicircum{}2 == 1 (mod n)}, \url{https://oeis.org/A208895}.
 \bibitem{Toth} L.~T\'oth, \emph{Counting solutions of quadratic congruences in several variables revisited}, J. Integer Seq. \textbf{17} (2014), Article 14.11.6.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
