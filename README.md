@@ -1,0 +1,56 @@
+# OEIS conjectures, settled and formalized in Lean 4
+
+This repository collects open conjectures from the [OEIS](https://oeis.org) that were settled during the
+Goldbach research project of Joseph S. Farland (December 2026), each with a Lean 4 formalization
+built on Mathlib.
+
+Proofs were found with AI assistance (Claude) and are formalized here so that each claim can be checked
+by the Lean kernel. Nothing here has been submitted to the OEIS yet.
+
+## Status
+
+| OEIS | Conjecture (short form) | Lean file | Main theorem | Status |
+|---|---|---|---|---|
+| [A033955](https://oeis.org/A033955) | `prime(n) < a(n)` for `n > 6` (three primes in `(p/2, 2p/3)`) | `A033955.lean` | `A033955.a_gt_prime` | proved under `SchoenfeldGap` + `native_decide` |
+| [A056737](https://oeis.org/A056737) | Tooth: average order `k n / log n` with `k ≈ 1.7`; here `k = ζ(2) = π²/6` | `A056737.lean` | `A056737.a056737_average` | proved under `PrimeSumPNT` (Σ_{p≤x} p ~ x²/(2 log x)) |
+| [A062854](https://oeis.org/A062854) | `a(n) > n / log n` for `n ≥ 3` (new products in the multiplication table) | `A062854.lean` | `A062854.a_gt` | proved under `DusartPiLower` + `native_decide` |
+| [A071561](https://oeis.org/A071561) | conjectured `lim a(n)/n = 4/3` is **false**: the limit is `1` | `A071561.lean` | `tendsto_a_div`, `limit_ne` | disproved under `ErdosMultTable` (Erdős 1955) |
+| [A074766](https://oeis.org/A074766) | Sand's inequality for consecutive primes | `A074766.lean` | `A074766.lt` | proved under Dusart 1999 bounds + `native_decide` |
+| [A077510](https://oeis.org/A077510) | next prime after `k` is at most `k + π(k)` | `A077510.lean` | `A077510.next_prime_le` | proved under `DusartGap2010`, `RosserSchoenfeldPi` + `native_decide` |
+| [A127925](https://oeis.org/A127925) | Ordowski's characterization and conjecture | `A127925.lean` | `ordowski_E`, `ordowski_C` | proved under Dusart π bounds + `native_decide` |
+| [A208895](https://oeis.org/A208895) | Neri: `a(n) = n Σ_{d∣2n} d² μ(2n/d) / 3` | `A208895.lean` | `A208895.neri` | proved from Tóth's theorem (named hypothesis `TothFormula`) |
+| [A248183](https://oeis.org/A248183) | `a(n) = ⌊√(n²/2 + 1) - 1/2⌋` | `A248183.lean` | `A248183.a_eq` | proved, standard axioms |
+| [A248186](https://oeis.org/A248186) | `a(n) = ⌊r n + r²/n - 1⌋`, `r = 3^(-1/3)` | `A248186.lean` | `A248186.a_eq` | proved, standard axioms |
+| [A248231](https://oeis.org/A248231) | `a(n) = ⌊√(n²/2 - 1) + 1/2⌋` (ζ(5) tail) | `A248231.lean` | `A248231.a_eq` | proved, standard axioms |
+| [A257007](https://oeis.org/A257007) | Zagier-reduced forms of disc. `n² - 4` = `½ Σ τ(k(n-k) - 1)` | `A257007.lean` | `A257007.a257007` | proved, standard axioms |
+| [A257008](https://oeis.org/A257008) | Zagier-reduced forms of disc. `n² + 4` = `½ Σ τ(k(n-k) + 1)` | `A257007.lean` | `A257007.a257008` | proved, standard axioms |
+| [A269043](https://oeis.org/A269043) | some `prime(n+k) + prime(n-k)` repeats, `n > 3` | `A269043.lean` | `A269043.exists_repeat` | proved under Dusart 1999 bounds + `native_decide` |
+| [A270361](https://oeis.org/A270361) | at most one odd prime `q < p` with `pq - 1` a square | `A270361.lean` | `A270361.unique_q` | proved, standard axioms |
+| [A274010](https://oeis.org/A274010) | Stechkin function `a(n) = τ(n) + τ(n-1) - 2` | `A274010.lean` | `A274010.a_eq` | proved, standard axioms |
+| [A288966](https://oeis.org/A288966) | HyperbolaTiles count `a(n) = n + lpf(n) - n/lpf(n) - 1` | `A288966.lean` | `A288966.tiles_eq` | proved, standard axioms (program transcribed in Lean) |
+| [A343974](https://oeis.org/A343974) | `k ≡ 2 (mod 6)`, `k - 3` not prime ⇒ `k` in the sequence (one inclusion of Pfoertner's formula) | `A343974.lean` | `A343974.mem_of_mod_six` | half proved, standard axioms |
+| [A379288](https://oeis.org/A379288) | Pol's 2-dense sublist conjectures: A379288 Conj. 2, 3, 4; A239657; A243982 | `A379288.lean` | `heads_eq_row`, `conj4`, `a239657`, `a243982` | proved, standard axioms |
+| [A382485](https://oeis.org/A382485) | Tooth: average order `k n / log n` with `k ≈ 1.2`; here `k = ζ(3)` | `A056737.lean` | `A056737.a382485_average` | proved under `PrimeSumPNT` |
+| [A394399](https://oeis.org/A394399) | twin-prime averages with `gcd(k, σ(k)) = 3` are `2m²` | `A394399.lean` | `A394399.twice_square` | proved, standard axioms |
+
+All conjectures from the project notes are now in the table.
+
+## Conventions
+
+* Each file starts with the OEIS statement, a short human proof, and the source of the proof in the project notes.
+* Where a proof uses a published explicit estimate (for example Dusart's bounds for the `n`-th prime), the estimate is
+  stated as a named `Prop` and passed as an explicit hypothesis. It is never added as an axiom.
+* Large finite checks use `native_decide` on a checker that is proved sound in Lean; this is listed per theorem.
+
+## Build
+
+Lean `v4.38.0-rc2` with Mathlib `e7d43ba` (same pins as the project's other Lean repositories):
+
+```
+lake exe cache get
+lake build
+```
+
+## License
+
+Apache 2.0, see `LICENSE`.
