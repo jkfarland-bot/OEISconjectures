@@ -7,6 +7,7 @@ import OEISConjectures.A127925
 import OEISConjectures.A208895
 import OEISConjectures.A248183
 import OEISConjectures.A248186
+import OEISConjectures.A248231
 import OEISConjectures.A257007
 import OEISConjectures.A269043
 import OEISConjectures.A270361
