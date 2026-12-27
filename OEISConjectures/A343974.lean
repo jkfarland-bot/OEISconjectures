@@ -5,15 +5,16 @@ import Mathlib
 
 A343974 lists the even numbers `k` such that the sets of primes occurring in the Goldbach
 representations of `k` and of `k + 2` (as sums of two odd primes) do not intersect.
-The entry records the conjectures
+The entry (G. Kalogeropoulos, 2021) records the unsigned conjecture that `a(n) ≡ 2 (mod 6)` with
+`a(n) - 3` not prime, and H. Pfoertner (2021) added the conjectured formula
 
-> `a(n) ≡ 2 (mod 6)` with `a(n) - 3` not prime, and `a(n) = 6·A046953(n) + 2` (H. Pfoertner, 2021),
+> `a(n) = 6·A046953(n) + 2`,
 
 where A046953 lists the `m` with `6m - 1` composite. Together they say that A343974 is exactly
 the set of `k ≡ 2 (mod 6)`, `k ≥ 8`, with `k - 3` not prime.
 
 **Theorem** (`mem_of_mod_six`). Every `k` with `k ≡ 2 (mod 6)` and `k - 3` not prime is in
-A343974. This is one of the two inclusions of Pfoertner's description. (For `k = 2` both sets are empty, a degenerate case; the
+A343974. This is one of the two inclusions of the conjectured description. (For `k = 2` both sets are empty, a degenerate case; the
 next candidates `8, 14, …, 32` all have `k - 3` prime, so the description starts at `38`.) (The other inclusion, that
 every term is `≡ 2 (mod 6)` with `k - 3` composite, is not proved.)
 

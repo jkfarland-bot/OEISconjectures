@@ -48,16 +48,17 @@ so $\lfloor n(m-1)/m\rfloor=q(m-1)$ if $r=0$, and $=q(m-1)+(r-1)$ if $r\ge1$. In
 \section{Formal verification}\label{sec:lean}
 The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A274010.lean}. The main theorem is \texttt{A274010.a\_eq}: for $n\ge2$, $a(n)+2=\tau(n)+\tau(n-1)$.
 
-The proof uses no hypotheses beyond the Lean kernel and the standard axioms.
+The formal proof uses no hypotheses.
 
 \noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
 
 \section*{Statement on the use of AI}
-The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean. The Lean kernel checks every step.
 
+\nocite{OEIS}
 \begin{thebibliography}{99}
-\bibitem{A274010} OEIS Foundation Inc., Entry A274010, \emph{Number of m with 2 <= m <= n such that floor(n(m-1)/m) is divisible by m-1 (Boris Stechkin function)}, \url{https://oeis.org/A274010}.
+\bibitem{A274010} OEIS Foundation Inc., Entry A274010, \emph{Boris Stechkin function: a(n) is the number of m with 2 <= m <= n and floor(n(m-1)/m) divisible by m-1}, \url{https://oeis.org/A274010}.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
 \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.

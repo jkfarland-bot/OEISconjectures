@@ -20,7 +20,6 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\R}{\mathbb{R}}
 \setlength{\emergencystretch}{3em}
-\setlength{\emergencystretch}{3em}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
@@ -33,26 +32,31 @@
 \keywords{OEIS, conjectures, Lean, formal verification}
 \begin{document}
 \begin{abstract}
-This collection contains nineteen short companion notes that settle conjectures recorded in twenty-three entries of the On-Line Encyclopedia of Integer Sequences. All of these conjectures are proved, with two exceptions: for A343974 one of the two inclusions is proved, and the conjectured limit $4/3$ in A071561 is shown to be false (the limit is $1$). Every result is formalized in Lean~4 with Mathlib in a public repository. This overview lists the results, explains the conventions shared by all notes, and describes the trust base of the formal proofs.
+This collection contains nineteen short companion notes on conjectures recorded in twenty-five entries of the On-Line Encyclopedia of Integer Sequences. The conjectures are proved, with these exceptions: for A343974 one of the two inclusions is proved; the conjectured limit $4/3$ in A071561 is shown to be false (the limit is $1$); and the conjecture in A243982 (with further conjectures in A237271 and A239663) is derived from H.~Hoft's published proof of A379288 Conjecture~1, which is not formalized. All other results are formalized in Lean~4 with Mathlib in a public repository; for A239657 the formal proof covers the form with the number of odd divisors, and the classical theorem of Sylvester that links it to partitions into consecutive parts is not formalized. This overview lists the results, explains the conventions shared by all notes, and describes the trust base of the formal proofs.
 \end{abstract}
 \maketitle
 
 \section{Scope}
-The notes in this collection settle conjectures that are stated in OEIS entries~\cite{OEIS}. Each note states the conjecture as recorded in the entry, with its author, gives a complete proof, and describes the Lean~4 formalization of that proof in the repository~\cite{Repo}. Table~\ref{tab} lists the results.
+The notes in this collection settle conjectures that are stated in OEIS entries~\cite{OEIS}. Each note states the conjecture as recorded in the entry, with its author where the entry names one, gives a proof (written out in full, except where routine estimates or bookkeeping are left to the formal proof), and describes the Lean~4 formalization in the repository~\cite{Repo}. Table~\ref{tab} lists the results.
 
 {\small
 \begin{longtable}{@{}>{\raggedright}p{1.9cm}>{\raggedright}p{2.2cm}>{\raggedright}p{4.4cm}>{\raggedright}p{2.5cm}>{\raggedright\arraybackslash}p{2.7cm}@{}}
-\caption{Results. The last column names the published estimate that enters the formal proof as a named hypothesis (``none'': the formal proof has no hypotheses). Each note is the file named after its first entry.}\label{tab}\\
+\caption{Results. The last column names the published result that enters the formal proof as a named hypothesis, or that is used without being formalized (``none'': the formal proof has no hypotheses). For an unsigned conjecture the author of the entry is given. Each note is the file named after its first entry.}\label{tab}\\
 \toprule
-Entry & Conjecture by & Statement & Result & Estimate used \\
+Entry & Conjecture by & Statement & Result & Published input \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\emph{Table~\ref{tab}, continued}}\\
+\toprule
+Entry & Conjecture by & Statement & Result & Published input \\
 \midrule
 \endhead
 A033955 & del Arte (2026) & $a(n)>p_n$ for $n>6$ & Proved & Schoenfeld 1976 \\
 A056737 & Tooth (2025) & average order $k\,n/\log n$, $k\approx1.7$ & Proved, $k=\zeta(2)$ & PNT (prime-sum form) \\
 A382485 & Tooth (2025) & average order $k\,n/\log n$, $k\approx1.2$ & Proved, $k=\zeta(3)$ & PNT (prime-sum form) \\
 A062854 & Ordowski (2017) & $a(n)>n/\log n$ for $n>2$ & Proved & Dusart 2010 \\
-A071561 & (in entry) & $a(n)/n\to4/3$ & Disproved: limit is $1$ & Erd\H{o}s 1955 / Ford 2008 \\
-A074766 & Sand (2002) & $p_{2n}-2p_n<2n$ & Proved & Dusart 1999 \\
+A071561 & Wilson~v (2002) & $a(n)/n\to4/3$ & Disproved: limit is $1$ & Erd\H{o}s 1955 / Ford 2008 \\
+A074766 & W.~D. Sand (2002) & $p_{2n}-2p_n<2n$ & Proved & Dusart 1999 \\
 A077510 & Murthy (2002) & next prime after $k$ is $\le k+\pi(k)$ & Proved & Dusart 2010, Rosser--Schoenfeld 1962 \\
 A127925 & Ordowski (2026) & characterizations (E), (C) via $\pi$ & Proved & Dusart 2010 \\
 A208895 & Neri (2018) & $a(n)=nJ_2(2n)/3$ & Proved & T\'oth 2014 \\
@@ -62,30 +66,32 @@ A248231 & Oudra (2023) & $a(n)=\lfloor\sqrt{n^2/2-1}+\frac12\rfloor$ & Proved & 
 A257007 & Oudra (2026) & $a(n)=\frac12\sum\tau(k(n-k)-1)$ & Proved & none \\
 A257008 & Oudra (2026) & $a(n)=\frac12\sum\tau(k(n-k)+1)$ & Proved & none \\
 A269043 & Lagneau (2016) & $a(n)>0$ for $n>3$ & Proved & Dusart 1999 \\
-A270361 & (in entry, 2016) & at most one $q<p$ with $pq-1=\square$ & Proved & none \\
+A270361 & Forberg (2016) & at most one $q<p$ with $pq-1=\square$ & Proved & none \\
 A274010 & Oudra (2020) & $a(n)=\tau(n)+\tau(n-1)-2$ & Proved (also Israel, 2026) & none \\
 A288966 & Oudra (2024) & $a(n)=n+\lpf(n)-n/\lpf(n)-1$ & Proved & none \\
-A343974 & Pfoertner (2021) & terms $=\{k\equiv2\ (6):\ k-3\text{ not prime}\}$ & One inclusion & none \\
+A343974 & Kalogero\-poulos; Pfoertner (2021) & terms $=\{k\ge8,\ k\equiv2\ (6):\ k-3\text{ not prime}\}$ & One inclusion & none \\
 A379288 & Pol & Conjectures 2--4 (2-dense sublists) & Proved & none \\
-A239657, A243982 & Pol & 2-dense sublist counts & Proved & none \\
-A394399 & (in entry, 2026) & terms are $2m^2$ & Proved & none \\
+A239657 & Pol (2025) & odd divisors with $d<m<2d$, via 2-dense sublists & Proved & Sylvester (classical), not for\-malized \\
+A243982 & Pol (2025) & $\tau(n)-\mathrm{A237271}(n)$ via divisors & Proved, given Hoft & Hoft (A379288 Conj.~1), not formalized \\
+A237271, A239663 & Pol & Conjectures 2, 3 resp.\ 3, 4 (2-dense sublists) & Proved, given Hoft & Hoft, not formalized \\
+A394399 & Sulaiman (2026) & terms are $2m^2$ & Proved & none \\
 \bottomrule
 \end{longtable}
 }
 
 \section{Conventions}
-\emph{Published estimates as hypotheses.} Several proofs need explicit estimates from analytic number theory: bounds of Dusart~\cite{Dusart99,Dusart10}, Rosser and Schoenfeld~\cite{RS62}, Schoenfeld~\cite{S76}, the prime number theorem, the Erd\H{o}s--Ford theorem on the multiplication table~\cite{Ford08}, and T\'oth's formula~\cite{Toth}. Their proofs are not formalized. Each enters the Lean development as a named proposition (a \texttt{def} of type \texttt{Prop}), never as an axiom, and each theorem that uses it takes it as an explicit argument. Thus the Lean statement of every main theorem displays exactly what it depends on.
+\emph{Published estimates as hypotheses.} Several proofs need explicit estimates from analytic number theory: bounds of Dusart~\cite{Dusart99,Dusart10}, Rosser and Schoenfeld~\cite{RS62}, Schoenfeld~\cite{S76}, the prime number theorem in the form $\sum_{p\le x}p\sim x^2/(2\log x)$, the Erd\H{o}s--Ford theorem on the multiplication table~\cite{Ford08}, and T\'oth's formula~\cite{Toth}. Their proofs are not formalized here. (The pinned Mathlib does contain the prime number theorem, as $\theta(x)\sim x$; the partial summation to the prime-sum form has not yet been done.) Each enters the Lean development as a named proposition (a \texttt{def} of type \texttt{Prop}), never as an axiom, and each theorem that uses it takes it as an explicit argument. Thus the Lean statement of every main theorem displays exactly what it depends on.
 
-\emph{Finite ranges.} Where an analytic estimate only applies from some point on, the remaining finite range is handled by a program written in Lean together with a proof that its output implies the statement (a sound checker). Its evaluation is done by \texttt{native\_decide}, which trusts the Lean compiler; these uses are listed in each note. Small ranges are checked by the kernel (\texttt{decide}).
+\emph{Finite ranges.} Where an analytic estimate only applies from some point on, the remaining finite range is handled by a program written in Lean together with a proof that its output implies the statement (a sound checker). Its evaluation is done by \texttt{native\_decide}, which trusts the Lean compiler; these uses are listed in each note. Some small ranges are checked by the kernel (\texttt{decide}); others, as in A062854 and A127925, also use \texttt{native\_decide}.
 
 \emph{Trust base.} For each main theorem, \texttt{\#print axioms} reports only the standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, plus, where stated, the axioms generated by \texttt{native\_decide}. The repository contains no \texttt{sorry}, builds with \texttt{lake build} on Lean \texttt{v4.38.0-rc2} with Mathlib commit \texttt{e7d43ba}, and is checked by continuous integration.
 
-\emph{Priority.} The conjecture in A274010 was also proved by R.~Israel, whose proof was added to the entry on 20 December 2026; our proof was found independently two days earlier. A379288 Conjecture~1 was proved by H.~Hoft; we use it, without formalizing it, only for the corollaries about A237271 and A239663.
+\emph{Priority.} The conjecture in A274010 was also proved by R.~Israel, whose proof was added to the entry on 20 December 2026; our proof was found independently two days earlier. A379288 Conjecture~1 was proved by H.~Hoft; we use it, without formalizing it, for the consequences about A243982, A237271 and A239663, which are therefore conditional on his proof as far as this collection is concerned.
 
-\emph{What is not claimed.} For A343974 only one inclusion of Pfoertner's description is proved; the other is of Goldbach type. For A208895 the conjecture follows in a few lines from T\'oth's formula, which is already recorded in the entry; the note is included for completeness.
+\emph{What is not claimed.} For A343974 only one inclusion of the conjectured description is proved (together with an easy partial converse); what remains, that no term is $\equiv0$ or $4\pmod 6$, is of Goldbach type. For A208895 the conjecture follows in a few lines from T\'oth's formula, which is already recorded in the entry; the note is included for completeness.
 
 \section*{Statement on the use of AI}
-The proofs in this collection were found, and the notes and Lean formalizations were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the named hypotheses listed above.
+The proofs in this collection were found, and the notes and Lean formalizations were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the named hypotheses listed above. The Lean kernel checks every step, except the finite computations evaluated by \texttt{native\_decide}, which rely on Lean's compiler. The results that depend on Hoft's theorem are checked only up to that theorem.
 
 \begin{thebibliography}{99}
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.

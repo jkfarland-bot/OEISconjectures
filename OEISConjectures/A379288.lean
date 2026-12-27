@@ -24,10 +24,13 @@ Consequences formalized here (each listed as a conjecture in the OEIS on 18 Dec 
 * A379288 Conjecture 4 (A005279 = numbers whose number of odd divisors A001227 exceeds the number of
   2-dense sublists): `conj4`.
 * A239657 conjecture (A001227(n) minus the number of 2-dense sublists = A239657(n)): `a239657`.
-* A243982 conjecture (`τ(n)` minus the number of heads = number of divisors `r` with `r ≤ 2·`previous):
-  `a243982`. Together with H. Hoft's proof of A379288 Conjecture 1 (row lengths = A237271, the number
-  of parts of the symmetric representation of `σ(n)`) this gives A237271 Conjecture 3 and the
-  A243982 and A239663 Conjecture 4 statements; Hoft's theorem itself is not formalized here.
+  The entry states it with the number of partitions of `n` into consecutive parts, which equals
+  A001227(n) by Sylvester's classical theorem (not formalized here).
+* `a243982`: `τ(n)` minus the number of heads is the number of divisors `r` with `r ≤ 2·`previous.
+  This identity is elementary. The A243982 conjecture itself is about `τ(n) - A237271(n)`, so it
+  also needs H. Hoft's proof of A379288 Conjecture 1 (row lengths = A237271, the number of parts of
+  the symmetric representation of `σ(n)`). With Hoft's theorem one also gets A237271 Conjectures 2
+  and 3 and A239663 Conjectures 3 and 4. Hoft's theorem itself is not formalized here.
 
 Source: project notes `growing_waves/dive/DIVE_NOTES.md`, result R19 (18 Dec 2026).
 -/
@@ -144,7 +147,7 @@ theorem conj4 {n : ℕ} (hn : n ≠ 0) :
     obtain ⟨j, hj, hje, hej⟩ := he.2
     exact ⟨j, hj, e, (mem_filter.1 he.1).1, hje, hej⟩
 
-/-- **A243982 conjecture** (complement form). `τ(n)` minus the number of heads is the number of divisors
+/-- **A243982 identity** (complement form; the A243982 conjecture itself also needs Hoft's theorem). `τ(n)` minus the number of heads is the number of divisors
 `r` that are at most twice some smaller divisor (i.e. not greater than twice the previous divisor). -/
 theorem a243982 (n : ℕ) :
     n.divisors.card - (heads n).card =

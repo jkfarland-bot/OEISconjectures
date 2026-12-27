@@ -35,7 +35,7 @@ OEIS A071561 lists the numbers $k$ having no divisor $d$ with $\sqrt{k/2}\le d<\
 \maketitle
 
 \section{Introduction}
-A \emph{middle divisor} of $k$ is a divisor $d$ with $\sqrt{k/2}\le d<\sqrt{2k}$. OEIS A071561~\cite{A071561} lists the numbers $k\ge1$ with no middle divisor; its $n$-th term is $a(n)$. The entry records the conjecture
+A \emph{middle divisor} of $k$ is a divisor $d$ with $\sqrt{k/2}\le d<\sqrt{2k}$. OEIS A071561~\cite{A071561} (R.~G.~Wilson~v, 2002) lists the numbers $k\ge1$ with no middle divisor; its $n$-th term is $a(n)$. The entry records, as an unsigned comment, the conjecture
 \begin{conjecture} $\lim_{n\to\infty}a(n)/n=4/3$. \end{conjecture}
 A.~Eldar noted in 2024 that the data suggest a smaller limit. We show that the limit is $1$.
 \begin{theorem}\label{thm:main} Assume Hypothesis~\ref{hyp:E}. Then $a(n)/n\to1$. In particular the limit is not $4/3$. \end{theorem}
@@ -45,22 +45,23 @@ Ford determined the exact order, $N^2/\bigl((\log N)^{\delta}(\log\log N)^{3/2}\
 \section{Proof}
 Let $x\ge1$ and let $k\le x$ have a middle divisor $d$; put $e=k/d$. The condition $\sqrt{k/2}\le d<\sqrt{2k}$ gives $d^2<2k\le2x$ and $e^2=k^2/d^2\le 2k\le2x$. So $k=de$ is an entry of the multiplication table of size $M=\lfloor\sqrt{2x}\rfloor$. By Hypothesis~\ref{hyp:E} there are $o(M^2)=o(x)$ such $k$. Hence the counting function of A071561 satisfies $\#\{n:a(n)\le x\}=x-o(x)$, and inverting, $a(n)=n+o(n)$. \qed
 
-\begin{remark} The convergence is slow: by Ford's theorem the proportion of $k\le x$ with a middle divisor decays only like a power of $\log x$, which explains why the computed values of $a(n)/n$ stay visibly above $1$ and why a limit such as $4/3$ looked plausible from the data. \end{remark}
+\begin{remark} The convergence is slow: by Ford's theorem the proportion of $k\le x$ with a middle divisor decays only like a power of $\log x$ (times a power of $\log\log x$), which explains why the computed values of $a(n)/n$ stay visibly above $1$ and why a limit such as $4/3$ looked plausible from the data. \end{remark}
 
 \section{Formal verification}\label{sec:lean}
 The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A071561.lean}. The main theorems are \texttt{A071561.tendsto\_a\_div (hE : ErdosMultTable)}: $a(n)/n\to1$, and \texttt{A071561.limit\_ne}: the limit is not $4/3$.
 
-The proof uses the following published estimate, stated in Lean as named hypotheses of type \texttt{Prop} (never as axioms), so that every theorem that relies on them carries them as explicit assumptions:
+The proof uses the following published estimate. It is stated in Lean as a named hypothesis of type \texttt{Prop}, never as an axiom, so every theorem that relies on it carries it as an explicit assumption.
 \begin{itemize}\item \texttt{ErdosMultTable}: $\#\{ab: a,b\le N\}/N^2\to0$ (Hypothesis~\ref{hyp:E}).\end{itemize}
 
 \noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) and the named hypothesis.
 The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
 
 \section*{Statement on the use of AI}
-The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step.
 
+\nocite{OEIS}
 \begin{thebibliography}{99}
-\bibitem{A071561} OEIS Foundation Inc., Entry A071561, \emph{Numbers k without a middle divisor}, \url{https://oeis.org/A071561}.
+\bibitem{A071561} OEIS Foundation Inc., Entry A071561, \emph{Numbers with no middle divisors (cf. A071090)}, \url{https://oeis.org/A071561}.
 \bibitem{Erdos55} P.~Erd\H{o}s, \emph{Some remarks on number theory}, Riveon Lematematika \textbf{9} (1955), 45--48 (in Hebrew).
 \bibitem{Ford08} K.~Ford, \emph{The distribution of integers with a divisor in a given interval}, Ann. of Math. (2) \textbf{168} (2008), 367--433.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.

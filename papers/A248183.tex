@@ -50,16 +50,17 @@ so $K$ is the least integer with $(2K+3)^2>2n^2+4$. The two descriptions can dif
 \section{Formal verification}\label{sec:lean}
 The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A248183.lean}. The main theorem is \texttt{A248183.a\_eq}: for $n\ge2$, $a(n)=\lfloor\sqrt{n^2/2+1}-1/2\rfloor$ as integers.
 
-The proof uses no hypotheses beyond the Lean kernel and the standard axioms.
+The formal proof uses no hypotheses.
 
 \noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
 
 \section*{Statement on the use of AI}
-The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean. The Lean kernel checks every step.
 
+\nocite{OEIS}
 \begin{thebibliography}{99}
-\bibitem{A248183} OEIS Foundation Inc., Entry A248183, \emph{Least k such that 1/4 - Sum\_\{h=1..k\} 1/(h(h+1)(h+2)) < 1/n\textasciicircum{}2}, \url{https://oeis.org/A248183}.
+\bibitem{A248183} OEIS Foundation Inc., Entry A248183, \emph{Least k such that 1/4 - Sum\_\{h = 1..k\} 1/(h*(h+1)*(h+2)) < 1/n\textasciicircum{}2}, \url{https://oeis.org/A248183}.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
 \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.

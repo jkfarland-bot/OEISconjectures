@@ -46,7 +46,7 @@ Both entries record a conjecture of C.~Tooth (March 2025): $a_i(n)$ has average 
 \end{theorem}
 So $k_1=\pi^2/6=1.6449\ldots$ and $k_2=\zeta(3)=1.2020\ldots$, consistent with the numerical values in the entries.
 \begin{hypothesis}[prime number theorem, prime-sum form]\label{hyp:PNT} $S(x)=\sum_{p\le x}p$ satisfies $S(x)\sim x^2/(2\log x)$ as $x\to\infty$. \end{hypothesis}
-This follows from the prime number theorem by partial summation; it is kept as a named hypothesis only because the prime number theorem is not available in the version of Mathlib used.
+This follows from the prime number theorem by partial summation. The pinned Mathlib contains the prime number theorem (as $\theta(x)\sim x$ and $\pi(x)\sim x/\log x$), but the partial-summation step to the prime-sum form has not yet been formalized, so the prime-sum form is kept as a named hypothesis.
 
 \section{Proof}
 Write $d=d(n)$ and $e=e(n)$.
@@ -56,27 +56,28 @@ Write $d=d(n)$ and $e=e(n)$.
 
 \emph{First case.} If $e=p$ is a prime with $p>d$, put $c=d$. Then $n=cp$ with $c<p$, and conversely every such product has $d(n)=c$, $e(n)=p$. Here $a_1(n)=p-c$ and $a_2(n)=\lceil p/c\rceil$. Hence, up to the negligible part,
 \[ \sum_{n\le N}a_1(n)\approx\sum_{c\ge1}\ \sum_{c<p\le N/c}(p-c),\qquad \sum_{n\le N}a_2(n)\approx\sum_{c\ge1}\ \sum_{c<p\le N/c}\Bigl\lceil\frac pc\Bigr\rceil. \]
-The terms $-c$ and the rounding $\lceil p/c\rceil-p/c\in[0,1)$ contribute $O\bigl(\sum_{c\le\sqrt N}c\,\pi(N/c)\bigr)=O(N^{3/2})$ and $O(N\log N)$ respectively. The main terms are $\sum_c c^{-\beta}S(N/c)$ with $\beta=0$ and $\beta=1$ (the lower limit $p>c$ removes $O(c^2)$, which sums to $O(N^{3/2})$).
+Since $c<p\le N/c$, only $c<\sqrt N$ occur. The terms $-c$ and the rounding $\lceil p/c\rceil-p/c\in[0,1)$ contribute $O\bigl(\sum_{c<\sqrt N}c\,\pi(N/c)\bigr)=O(N^{3/2})$ and $O(N\log N)$ respectively. The main terms are $\sum_{c<\sqrt N} c^{-\beta}S(N/c)$ with $\beta=0$ and $\beta=1$ (the lower limit $p>c$ removes $O(c^2)$ for each $c$, which sums to $O(N^{3/2})$).
 
-\emph{Summation over $c$.} Fix $C$. For each $c\le C$, Hypothesis~\ref{hyp:PNT} gives $S(N/c)\sim (N/c)^2/(2\log N)$, since $\log(N/c)\sim\log N$. So $\sum_{c\le C}c^{-\beta}S(N/c)\sim\bigl(\sum_{c\le C}c^{-2-\beta}\bigr)N^2/(2\log N)$. For the tail, $S(N/c)\ll (N/c)^2/\log(N/c)$, and splitting at $c=\sqrt N$ (where $\log(N/c)\ge\frac12\log N$; beyond it $S(N/c)\le (N/c)^2$ and $c\le\sqrt{N}$ is needed for $p>c$ to be possible) one gets $\sum_{c>C}c^{-\beta}S(N/c)\ll C^{-1}N^2/\log N$. Letting $N\to\infty$ and then $C\to\infty$ gives the constants $\sum_c c^{-2}=\zeta(2)$ and $\sum_c c^{-3}=\zeta(3)$. \qed
+\emph{Summation over $c$.} Fix $C$. For each $c\le C$, Hypothesis~\ref{hyp:PNT} gives $S(N/c)\sim (N/c)^2/(2\log N)$, since $\log(N/c)\sim\log N$. So $\sum_{c\le C}c^{-\beta}S(N/c)\sim\bigl(\sum_{c\le C}c^{-2-\beta}\bigr)N^2/(2\log N)$. For the tail $C<c<\sqrt N$ we have $N/c>\sqrt N$, so Hypothesis~\ref{hyp:PNT} gives $S(N/c)\ll (N/c)^2/\log(N/c)\le 2(N/c)^2/\log N$ uniformly, and therefore $\sum_{C<c<\sqrt N}c^{-\beta}S(N/c)\ll C^{-1}N^2/\log N$. Letting $N\to\infty$ and then $C\to\infty$ gives the constants $\sum_c c^{-2}=\zeta(2)$ and $\sum_c c^{-3}=\zeta(3)$. \qed
 
-\begin{remark} The same method gives, for any function $g$ with $g(n)=\phi(d(n),e(n))$ homogeneous of degree one in $e$, an average order $\bigl(\sum_c \phi(c,1)c^{-2}\bigr)n/\log n$. The proof shows that the dominant $n$ are those of the form $cp$ with $c$ bounded and $p$ prime. \end{remark}
+\begin{remark} The proof shows that the dominant $n$ are those of the form $cp$ with $c$ bounded and $p$ prime. The same argument applies to $g(n)=e(n)\,\psi(d(n))$ for any bounded $\psi\ge0$, giving average order $\bigl(\sum_c\psi(c)c^{-2}\bigr)\,n/\log n$; $a_1$ and $a_2$ are of this form up to lower-order terms, with $\psi(c)=1$ and $\psi(c)=1/c$. This general form is not formalized. \end{remark}
 
 \section{Formal verification}\label{sec:lean}
-The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A056737.lean}. The main theorems are \texttt{a056737\_average} (limit $\pi^2/6$) and \texttt{a382485\_average} (limit $\sum_{c\ge1}c^{-3}$, identified with $\zeta(3)$ by \texttt{tsum\_eq\_zeta\_three}), both in namespace \texttt{A056737}; the dichotomy is \texttt{dichotomy}. Data checks against the first terms of both entries are included (by \texttt{decide +kernel}).
+The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A056737.lean}. The main theorems are \texttt{a056737\_average} (limit $\pi^2/6$) and \texttt{a382485\_average} (limit $\sum_{c\ge1}c^{-3}$, identified with $\zeta(3)$ by \texttt{tsum\_eq\_zeta\_three}), both in namespace \texttt{A056737}; the dichotomy is \texttt{dichotomy}. A data check against the first terms of A056737 is included (by \texttt{decide +kernel}).
 
-The proof uses the following published estimate, stated in Lean as named hypotheses of type \texttt{Prop} (never as axioms), so that every theorem that relies on them carries them as explicit assumptions:
+The proof uses the following published estimate. It is stated in Lean as a named hypothesis of type \texttt{Prop}, never as an axiom, so every theorem that relies on it carries it as an explicit assumption.
 \begin{itemize}\item \texttt{PrimeSumPNT}: $S(x)/(x^2/(2\log x))\to1$ as $x\to\infty$ through the reals (Hypothesis~\ref{hyp:PNT}).\end{itemize}
 
 \noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) and the named hypothesis.
 The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
 
 \section*{Statement on the use of AI}
-The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by the Lean kernel, relative to the hypotheses stated in Section~\ref{sec:lean}.
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step.
 
+\nocite{OEIS}
 \begin{thebibliography}{99}
-\bibitem{A056737} OEIS Foundation Inc., Entry A056737, \emph{Minimum m >= 0 such that n = k(k+m) for some k >= 1}, \url{https://oeis.org/A056737}.
-\bibitem{A382485} OEIS Foundation Inc., Entry A382485, \emph{a(n) = ceiling(n/d(n)\textasciicircum{}2), d(n) the largest divisor of n with d(n)\textasciicircum{}2 <= n}, \url{https://oeis.org/A382485}.
+\bibitem{A056737} OEIS Foundation Inc., Entry A056737, \emph{Minimum nonnegative integer m such that n = k*(k+m) for some positive integer k}, \url{https://oeis.org/A056737}.
+\bibitem{A382485} OEIS Foundation Inc., Entry A382485, \emph{a(n) = ceiling(n/d\textasciicircum{}2) where d is the largest divisor of n which is not greater than the square root of n}, \url{https://oeis.org/A382485}.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
 \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.
