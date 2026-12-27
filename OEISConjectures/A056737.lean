@@ -10,8 +10,9 @@ Let `d(n)` be the largest divisor of `n` with `d(n)² ≤ n`.
 
 Both entries record a conjecture of C. Tooth (March 2025): `a(n)` has average order `k n / log n`,
 with `k ≈ 1.7` resp. `k ≈ 1.2`. We show `k = ζ(2) = π²/6` resp. `k = ζ(3)`, in the form
-`Σ_{n ≤ N} a(n) ~ k N² / (2 log N)`, assuming the prime-sum form of the prime number theorem
-`Σ_{p ≤ x} p ~ x² / (2 log x)` (named hypothesis `PrimeSumPNT`).
+`Σ_{n ≤ N} a(n) ~ k N² / (2 log N)`, unconditionally. The analytic input is the prime-sum form of
+the prime number theorem `Σ_{p ≤ x} p ~ x² / (2 log x)` (`primeSumPNT`), which we derive from
+Mathlib's `π(x) ~ x / log x` by a block-sum squeeze.
 
 *Proof* (project notes `growing_waves/dive/DIVE_NOTES.md`, R3 and R4). Write `n = d e` with
 `d = d(n)`. Either `e` is a prime `> d`, or `n ≤ d⁴`. In the second case `a(n) ≤ 2 n^{3/4}`, which
@@ -447,10 +448,248 @@ lemma lower_comb {a : ℕ → ℕ} {w : ℕ → ℝ} (H : Hyp a w) (C N : ℕ) :
 
 open Filter Topology
 
-/-- The prime-sum form of the prime number theorem, `Σ_{p ≤ x} p ~ x² / (2 log x)`. A published
-consequence of the PNT (by partial summation), used as a hypothesis. -/
+/-- The prime-sum form of the prime number theorem, `Σ_{p ≤ x} p ~ x² / (2 log x)`.
+Proved below (`primeSumPNT`) from Mathlib's prime number theorem `π(x) ~ x / log x`. -/
 def PrimeSumPNT : Prop :=
   Tendsto (fun x : ℝ => S x / (x ^ 2 / (2 * Real.log x))) atTop (𝓝 1)
+
+/-! ### The prime-sum PNT from Mathlib's `π(x) ~ x / log x`
+
+Cut `(0, x]` into `K` blocks `(jx/K, (j+1)x/K]`. On each block the primes lie between the block's
+endpoints, so `S x` is squeezed between `Σ_j (jx/K) Δπ_j` and `Σ_j ((j+1)x/K) Δπ_j`, where
+`Δπ_j = π((j+1)x/K) - π(jx/K)`. After normalizing by `x² / (2 log x)`, Mathlib's PNT sends the two
+bounds to `1 - 1/K` and `1 + 1/K`; let `K → ∞`. -/
+
+namespace PNT
+
+/-- `π(⌊t⌋)` as a real number. -/
+noncomputable def P (t : ℝ) : ℝ := (Nat.primeCounting ⌊t⌋₊ : ℝ)
+
+/-- `Σ_{a < p ≤ b, p < R prime} f p`. -/
+noncomputable def W (f : ℕ → ℝ) (R : ℕ) (a b : ℝ) : ℝ :=
+  ∑ p ∈ range R, if p.Prime ∧ a < (p : ℝ) ∧ (p : ℝ) ≤ b then f p else 0
+
+lemma W_add (f : ℕ → ℝ) (R : ℕ) {a b c : ℝ} (hab : a ≤ b) (hbc : b ≤ c) :
+    W f R a c = W f R a b + W f R b c := by
+  unfold W; rw [← sum_add_distrib]; refine sum_congr rfl fun p _ => ?_
+  rcases le_or_gt (p : ℝ) a with h1 | h1
+  · simp [not_lt.2 h1, not_lt.2 (h1.trans hab)]
+  rcases le_or_gt (p : ℝ) b with h2 | h2
+  · simp [h1, h2, h2.trans hbc, not_lt.2 h2]
+  rcases le_or_gt (p : ℝ) c with h3 | h3
+  · simp [h1, h2, h3, not_le.2 h2]
+  · simp [not_le.2 h3, not_le.2 h2]
+
+lemma W_telescope (f : ℕ → ℝ) (R : ℕ) (t : ℕ → ℝ) (ht : Monotone t) (K : ℕ) :
+    W f R (t 0) (t K) = ∑ j ∈ range K, W f R (t j) (t (j + 1)) := by
+  induction K with
+  | zero =>
+    simp only [range_zero, sum_empty, W]
+    exact sum_eq_zero fun p _ => ite_eq_right fun h => absurd h.2.2 (not_le.2 h.2.1)
+  | succ K ih =>
+    rw [sum_range_succ, ← ih, W_add f R (ht (Nat.zero_le K)) (ht (Nat.le_succ K))]
+
+lemma W_bounds (R : ℕ) {a b : ℝ} :
+    a * W (fun _ => 1) R a b ≤ W (fun p => (p : ℝ)) R a b ∧
+      W (fun p => (p : ℝ)) R a b ≤ b * W (fun _ => 1) R a b := by
+  unfold W; rw [mul_sum, mul_sum]
+  constructor <;> refine sum_le_sum fun p _ => ?_ <;> split_ifs with h <;> simp <;> linarith [h.2.1, h.2.2]
+
+lemma W_one_zero {R : ℕ} {b : ℝ} (hb : 0 ≤ b) (hR : ⌊b⌋₊ < R) : W (fun _ => 1) R 0 b = P b := by
+  unfold W P
+  rw [← Nat.primesLE_card_eq_primeCounting, ← sum_filter, sum_const, nsmul_eq_mul, mul_one]
+  congr 2
+  ext p
+  simp only [mem_filter, mem_range, Nat.primesLE_eq_filter_range]
+  constructor
+  · rintro ⟨-, hp, -, hpb⟩
+    exact ⟨Nat.lt_succ_of_le (Nat.le_floor hpb), hp⟩
+  · rintro ⟨hp1, hp⟩
+    have hle : p ≤ ⌊b⌋₊ := Nat.lt_succ_iff.1 hp1
+    refine ⟨lt_of_le_of_lt hle hR, hp, by exact_mod_cast hp.pos, ?_⟩
+    exact (Nat.le_floor_iff hb).1 hle
+
+lemma S_eq_W {x : ℝ} (hx : 0 ≤ x) : S x = W (fun p => (p : ℝ)) (⌊x⌋₊ + 1) 0 x := by
+  unfold S W
+  rw [← sum_filter]
+  congr 1
+  ext p
+  simp only [mem_filter, mem_Icc, mem_range]
+  constructor
+  · rintro ⟨⟨-, hp1⟩, hp⟩
+    exact ⟨Nat.lt_succ_of_le hp1, hp, by exact_mod_cast hp.pos, (Nat.le_floor_iff hx).1 hp1⟩
+  · rintro ⟨-, hp, -, hpx⟩
+    exact ⟨⟨hp.one_lt.le, Nat.le_floor hpx⟩, hp⟩
+
+/-- Block upper and lower bounds for `S x`. -/
+lemma S_block {x : ℝ} (hx : 0 ≤ x) {K : ℕ} (hK : 1 ≤ K) :
+    (∑ j ∈ range K, ((j : ℝ) / K * x) * (P ((j + 1 : ℕ) / (K : ℝ) * x) - P ((j : ℝ) / K * x)))
+        ≤ S x ∧
+      S x ≤ ∑ j ∈ range K, (((j + 1 : ℕ) : ℝ) / K * x) *
+        (P ((j + 1 : ℕ) / (K : ℝ) * x) - P ((j : ℝ) / K * x)) := by
+  set t : ℕ → ℝ := fun j => (j : ℝ) / K * x with htdef
+  have hKpos : (0 : ℝ) < K := by exact_mod_cast hK
+  have ht : Monotone t := by
+    intro i j hij; simp only [htdef]
+    gcongr
+  have ht0 : t 0 = 0 := by simp [htdef]
+  have htK : t K = x := by simp only [htdef]; field_simp
+  have htx : ∀ j, j ≤ K → t j ≤ x := fun j hj => htK ▸ ht hj
+  have htn : ∀ j, 0 ≤ t j := fun j => by simp only [htdef]; positivity
+  set R := ⌊x⌋₊ + 1
+  have hS : S x = ∑ j ∈ range K, W (fun p => (p : ℝ)) R (t j) (t (j + 1)) := by
+    rw [S_eq_W hx, ← ht0, ← W_telescope _ _ t ht K, htK]
+  have hR : ∀ j, j ≤ K → ⌊t j⌋₊ < R := fun j hj =>
+    Nat.lt_succ_of_le (Nat.floor_le_floor (htx j hj))
+  have hcount : ∀ j, j < K → W (fun _ => 1) R (t j) (t (j + 1)) = P (t (j + 1)) - P (t j) := by
+    intro j hj
+    have := W_add (fun _ => 1) R (htn j) (ht (Nat.le_succ j))
+    rw [W_one_zero (htn _) (hR _ hj), W_one_zero (htn _) (hR _ hj.le)] at this
+    linarith
+  rw [hS]
+  constructor
+  · refine sum_le_sum fun j hj => ?_
+    have hj' := mem_range.1 hj
+    have := (W_bounds R (a := t j) (b := t (j + 1))).1
+    rw [hcount j hj'] at this
+    simpa [htdef] using this
+  · refine sum_le_sum fun j hj => ?_
+    have hj' := mem_range.1 hj
+    have := (W_bounds R (a := t j) (b := t (j + 1))).2
+    rw [hcount j hj'] at this
+    simpa [htdef] using this
+
+/-- Mathlib's prime number theorem `π(t) ~ t / log t`, rescaled: `π(cx) log x / x → c`. -/
+lemma tendsto_Q {c : ℝ} (hc : 0 ≤ c) :
+    Tendsto (fun x : ℝ => P (c * x) * Real.log x / x) atTop (𝓝 c) := by
+  rcases hc.eq_or_lt with rfl | hc
+  · simp [P]
+  have h1 : Tendsto (fun t : ℝ => P t / (t / Real.log t)) atTop (𝓝 1) := by
+    refine (Asymptotics.isEquivalent_iff_tendsto_one ?_).1 Nat.isEquivalent_primeCounting
+    filter_upwards [eventually_gt_atTop 1] with t ht
+    have := Real.log_pos ht
+    have : 0 < t := by linarith
+    exact (div_pos this (Real.log_pos ht)).ne'
+  have h2 : Tendsto (fun x : ℝ => P (c * x) / ((c * x) / Real.log (c * x))) atTop (𝓝 1) :=
+    h1.comp (tendsto_id.const_mul_atTop hc)
+  have h3 : Tendsto (fun x : ℝ => Real.log x / Real.log (c * x)) atTop (𝓝 1) := by
+    have hl : Tendsto (fun x : ℝ => Real.log c / Real.log x) atTop (𝓝 0) :=
+      tendsto_const_nhds.div_atTop Real.tendsto_log_atTop
+    have : Tendsto (fun x : ℝ => 1 / (1 + Real.log c / Real.log x)) atTop (𝓝 (1 / (1 + 0))) :=
+      tendsto_const_nhds.div (tendsto_const_nhds.add hl) (by norm_num)
+    rw [show (1 : ℝ) / (1 + 0) = 1 by norm_num] at this
+    refine this.congr' ?_
+    filter_upwards [eventually_gt_atTop 1, eventually_gt_atTop (1 / c)] with x hx hx'
+    have hcx : 1 < c * x := by
+      have := (div_lt_iff₀ hc).1 hx'; linarith
+    have hlx := Real.log_pos hx
+    have hlcx := Real.log_pos hcx
+    rw [Real.log_mul hc.ne' (by linarith)] at hlcx ⊢
+    have e : 1 + Real.log c / Real.log x = (Real.log c + Real.log x) / Real.log x := by
+      rw [add_div, div_self hlx.ne', add_comm]
+    rw [e, one_div_div]
+  have := (h2.mul h3).const_mul c
+  rw [mul_one, mul_one] at this
+  refine this.congr' ?_
+  filter_upwards [eventually_gt_atTop 1, eventually_gt_atTop (1 / c)] with x hx hx'
+  have hcx : 1 < c * x := by
+    have := (div_lt_iff₀ hc).1 hx'; linarith
+  have h4 := Real.log_pos hcx
+  have h5 := Real.log_pos hx
+  have : 0 < x := by linarith
+  field_simp
+
+lemma sum_range_cast (K : ℕ) : ∑ j ∈ range K, (j : ℝ) = K * (K - 1) / 2 := by
+  induction K with
+  | zero => simp
+  | succ K ih => rw [sum_range_succ, ih]; push_cast; ring
+
+/-- The prime-sum form of the prime number theorem, derived from Mathlib's `π(x) ~ x / log x`. -/
+theorem tendsto_S : Tendsto (fun x : ℝ => S x / (x ^ 2 / (2 * Real.log x))) atTop (𝓝 1) := by
+  set Q : ℝ → ℝ → ℝ := fun c x => P (c * x) * Real.log x / x with hQ
+  set L : ℕ → ℝ → ℝ := fun K x =>
+    ∑ j ∈ range K, 2 * ((j : ℝ) / K) * (Q (((j + 1 : ℕ) : ℝ) / K) x - Q ((j : ℝ) / K) x)
+  set U : ℕ → ℝ → ℝ := fun K x =>
+    ∑ j ∈ range K, 2 * (((j + 1 : ℕ) : ℝ) / K) * (Q (((j + 1 : ℕ) : ℝ) / K) x - Q ((j : ℝ) / K) x)
+  have key : ∀ K : ℕ, 1 ≤ K → ∀ᶠ x in atTop,
+      L K x ≤ S x / (x ^ 2 / (2 * Real.log x)) ∧ S x / (x ^ 2 / (2 * Real.log x)) ≤ U K x := by
+    intro K hK
+    filter_upwards [eventually_gt_atTop 1] with x hx
+    have hx0 : 0 ≤ x := by linarith
+    have hxp : 0 < x := by linarith
+    have hl := Real.log_pos hx
+    have hm : 0 < 2 * Real.log x / x ^ 2 := by positivity
+    have hS : S x / (x ^ 2 / (2 * Real.log x)) = S x * (2 * Real.log x / x ^ 2) := by
+      field_simp
+    obtain ⟨h1, h2⟩ := S_block hx0 hK
+    rw [hS]
+    constructor
+    · refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_right h1 hm.le)
+      simp only [L, hQ, sum_mul]
+      refine sum_congr rfl fun j _ => ?_
+      field_simp
+    · refine le_trans (mul_le_mul_of_nonneg_right h2 hm.le) (le_of_eq ?_)
+      simp only [U, hQ, sum_mul]
+      refine sum_congr rfl fun j _ => ?_
+      field_simp
+  have limL : ∀ K : ℕ, 1 ≤ K → Tendsto (L K) atTop (𝓝 (1 - 1 / K)) := by
+    intro K hK
+    have hKpos : (0 : ℝ) < K := by exact_mod_cast hK
+    have hv : (∑ j ∈ range K, 2 * ((j : ℝ) / K) * (((j + 1 : ℕ) : ℝ) / K - (j : ℝ) / K))
+        = 1 - 1 / K := by
+      have : ∀ j ∈ range K, 2 * ((j : ℝ) / K) * (((j + 1 : ℕ) : ℝ) / K - (j : ℝ) / K)
+          = (2 / (K : ℝ) ^ 2) * j := by
+        intro j _; push_cast; field_simp; ring
+      rw [sum_congr rfl this, ← mul_sum, sum_range_cast]; field_simp
+    rw [← hv]
+    exact tendsto_finsetSum _ fun j _ =>
+      tendsto_const_nhds.mul ((tendsto_Q (by positivity)).sub (tendsto_Q (by positivity)))
+  have limU : ∀ K : ℕ, 1 ≤ K → Tendsto (U K) atTop (𝓝 (1 + 1 / K)) := by
+    intro K hK
+    have hKpos : (0 : ℝ) < K := by exact_mod_cast hK
+    have hv : (∑ j ∈ range K, 2 * (((j + 1 : ℕ) : ℝ) / K) * (((j + 1 : ℕ) : ℝ) / K - (j : ℝ) / K))
+        = 1 + 1 / K := by
+      have : ∀ j ∈ range K, 2 * (((j + 1 : ℕ) : ℝ) / K) * (((j + 1 : ℕ) : ℝ) / K - (j : ℝ) / K)
+          = (2 / (K : ℝ) ^ 2) * j + 2 / (K : ℝ) ^ 2 := by
+        intro j _; push_cast; field_simp; ring
+      rw [sum_congr rfl this, sum_add_distrib, ← mul_sum, sum_range_cast, sum_const, card_range,
+        nsmul_eq_mul]
+      field_simp; ring
+    rw [← hv]
+    exact tendsto_finsetSum _ fun j _ =>
+      tendsto_const_nhds.mul ((tendsto_Q (by positivity)).sub (tendsto_Q (by positivity)))
+  refine tendsto_order.2 ⟨fun a ha => ?_, fun b hb => ?_⟩
+  · obtain ⟨K, hK⟩ := exists_nat_gt (max 1 (1 / (1 - a)))
+    have hK1 : 1 ≤ K := by
+      have : (1 : ℝ) < K := lt_of_le_of_lt (le_max_left _ _) hK
+      exact_mod_cast this.le
+    have hKpos : (0 : ℝ) < K := by exact_mod_cast hK1
+    have ha' : a < 1 - 1 / K := by
+      have h1 : 1 / (1 - a) < K := lt_of_le_of_lt (le_max_right _ _) hK
+      have h2 : 0 < 1 - a := by linarith
+      rw [div_lt_iff₀ h2] at h1
+      have : 1 / (K : ℝ) < 1 - a := by rw [div_lt_iff₀ hKpos]; linarith
+      linarith
+    filter_upwards [(tendsto_order.1 (limL K hK1)).1 a ha', key K hK1] with x h1 h2
+    exact lt_of_lt_of_le h1 h2.1
+  · obtain ⟨K, hK⟩ := exists_nat_gt (max 1 (1 / (b - 1)))
+    have hK1 : 1 ≤ K := by
+      have : (1 : ℝ) < K := lt_of_le_of_lt (le_max_left _ _) hK
+      exact_mod_cast this.le
+    have hKpos : (0 : ℝ) < K := by exact_mod_cast hK1
+    have hb' : 1 + 1 / K < b := by
+      have h1 : 1 / (b - 1) < K := lt_of_le_of_lt (le_max_right _ _) hK
+      have h2 : 0 < b - 1 := by linarith
+      rw [div_lt_iff₀ h2] at h1
+      have : 1 / (K : ℝ) < b - 1 := by rw [div_lt_iff₀ hKpos]; linarith
+      linarith
+    filter_upwards [(tendsto_order.1 (limU K hK1)).2 b hb', key K hK1] with x h1 h2
+    exact lt_of_le_of_lt h2.2 h1
+
+end PNT
+
+/-- **The prime-sum PNT**, derived from Mathlib's prime number theorem (no extra hypothesis). -/
+theorem primeSumPNT : PrimeSumPNT := PNT.tendsto_S
 
 /-- The normalization `N² / (2 log N)`. -/
 noncomputable def M (N : ℕ) : ℝ := (N : ℝ) ^ 2 / (2 * Real.log N)
@@ -786,20 +1025,20 @@ lemma hyp_a2 : Hyp a2 (fun c => 1 / (c : ℝ)) where
     constructor <;> linarith
   hB n hn h := a2_not_isA hn h
 
-/-- **A056737** (Tooth's conjecture, with `k = ζ(2)`): under the prime-sum PNT,
+/-- **A056737** (Tooth's conjecture, with `k = ζ(2)`):
 `Σ_{n ≤ N} a(n) ~ (π²/6) · N² / (2 log N)`, i.e. `a(n)` has average order `ζ(2) n / log n`. -/
-theorem a056737_average (hP : PrimeSumPNT) :
+theorem a056737_average :
     Tendsto (fun N : ℕ => (∑ n ∈ Icc 1 N, (a1 n : ℝ)) / ((N : ℝ) ^ 2 / (2 * Real.log N))) atTop
       (𝓝 (Real.pi ^ 2 / 6)) := by
-  have h := tendsto_avg hP hyp_a1
+  have h := tendsto_avg primeSumPNT hyp_a1
   rwa [hasSum_zeta_two.tsum_eq] at h
 
-/-- **A382485** (Tooth's conjecture, with `k = ζ(3)`): under the prime-sum PNT,
+/-- **A382485** (Tooth's conjecture, with `k = ζ(3)`):
 `Σ_{n ≤ N} a(n) ~ ζ(3) · N² / (2 log N)`, with `ζ(3) = Σ 1/c³`. -/
-theorem a382485_average (hP : PrimeSumPNT) :
+theorem a382485_average :
     Tendsto (fun N : ℕ => (∑ n ∈ Icc 1 N, (a2 n : ℝ)) / ((N : ℝ) ^ 2 / (2 * Real.log N))) atTop
       (𝓝 (∑' c : ℕ, 1 / (c : ℝ) ^ 3)) := by
-  have h := tendsto_avg hP hyp_a2
+  have h := tendsto_avg primeSumPNT hyp_a2
   have e : (fun c : ℕ => 1 / (c : ℝ) / (c : ℝ) ^ 2) = fun c : ℕ => 1 / (c : ℝ) ^ 3 := by
     ext c; rw [div_div]; ring
   rwa [e] at h
