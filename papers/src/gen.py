@@ -79,7 +79,7 @@ def render(p):
 \author{Joseph S. Farland}
 \address{Independent researcher}
 \urladdr{https://orcid.org/0009-0007-6809-804X}
-\date{26 December 2026}
+\date{""" + p.get("date", "26 December 2026") + r"""}
 \subjclass[2020]{""" + p["msc"] + r"""}
 \keywords{""" + p["kw"] + r""", OEIS, Lean, formal verification}
 \begin{document}

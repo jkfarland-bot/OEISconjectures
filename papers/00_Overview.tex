@@ -27,7 +27,7 @@
 \author{Joseph S. Farland}
 \address{Independent researcher}
 \urladdr{https://orcid.org/0009-0007-6809-804X}
-\date{26 December 2026}
+\date{27 December 2026}
 \subjclass[2020]{11A25, 11A41, 11N05, 11N37, 03B35}
 \keywords{OEIS, conjectures, Lean, formal verification}
 \begin{document}
@@ -41,7 +41,7 @@ The notes in this collection settle conjectures that are stated in OEIS entries~
 
 {\small
 \begin{longtable}{@{}>{\raggedright}p{1.9cm}>{\raggedright}p{2.2cm}>{\raggedright}p{4.4cm}>{\raggedright}p{2.5cm}>{\raggedright\arraybackslash}p{2.7cm}@{}}
-\caption{Results. The last column names the published result that enters the formal proof as a named hypothesis, or that is used without being formalized (``none'': the formal proof has no hypotheses). For an unsigned conjecture the author of the entry is given. Each note is the file named after its first entry.}\label{tab}\\
+\caption{Results. The last column names the published result that enters the formal proof as a named hypothesis, or that is used without being formalized (``none'': the formal proof has no hypotheses; ``PNT (in Mathlib)'': the input is the prime number theorem as proved in Mathlib, so the formal proof has no hypotheses either). For an unsigned conjecture the author of the entry is given. Each note is the file named after its first entry.}\label{tab}\\
 \toprule
 Entry & Conjecture by & Statement & Result & Published input \\
 \midrule
@@ -52,8 +52,8 @@ Entry & Conjecture by & Statement & Result & Published input \\
 \midrule
 \endhead
 A033955 & del Arte (2026) & $a(n)>p_n$ for $n>6$ & Proved & Schoenfeld 1976 \\
-A056737 & Tooth (2025) & average order $k\,n/\log n$, $k\approx1.7$ & Proved, $k=\zeta(2)$ & PNT (prime-sum form) \\
-A382485 & Tooth (2025) & average order $k\,n/\log n$, $k\approx1.2$ & Proved, $k=\zeta(3)$ & PNT (prime-sum form) \\
+A056737 & Tooth (2025) & average order $k\,n/\log n$, $k\approx1.7$ & Proved, $k=\zeta(2)$ & PNT (in Mathlib) \\
+A382485 & Tooth (2025) & average order $k\,n/\log n$, $k\approx1.2$ & Proved, $k=\zeta(3)$ & PNT (in Mathlib) \\
 A062854 & Ordowski (2017) & $a(n)>n/\log n$ for $n>2$ & Proved & Dusart 2010 \\
 A071561 & Wilson~v (2002) & $a(n)/n\to4/3$ & Disproved: limit is $1$ & Erd\H{o}s 1955 / Ford 2008 \\
 A074766 & W.~D. Sand (2002) & $p_{2n}-2p_n<2n$ & Proved & Dusart 1999 \\
@@ -80,7 +80,7 @@ A394399 & Sulaiman (2026) & terms are $2m^2$ & Proved & none \\
 }
 
 \section{Conventions}
-\emph{Published estimates as hypotheses.} Several proofs need explicit estimates from analytic number theory: bounds of Dusart~\cite{Dusart99,Dusart10}, Rosser and Schoenfeld~\cite{RS62}, Schoenfeld~\cite{S76}, the prime number theorem in the form $\sum_{p\le x}p\sim x^2/(2\log x)$, the Erd\H{o}s--Ford theorem on the multiplication table~\cite{Ford08}, and T\'oth's formula~\cite{Toth}. Their proofs are not formalized here. (The pinned Mathlib does contain the prime number theorem, as $\theta(x)\sim x$; the partial summation to the prime-sum form has not yet been done.) Each enters the Lean development as a named proposition (a \texttt{def} of type \texttt{Prop}), never as an axiom, and each theorem that uses it takes it as an explicit argument. Thus the Lean statement of every main theorem displays exactly what it depends on.
+\emph{Published estimates as hypotheses.} Several proofs need explicit estimates from analytic number theory: bounds of Dusart~\cite{Dusart99,Dusart10}, Rosser and Schoenfeld~\cite{RS62}, Schoenfeld~\cite{S76}, the Erd\H{o}s--Ford theorem on the multiplication table~\cite{Ford08}, and T\'oth's formula~\cite{Toth}. Their proofs are not formalized here. (The prime number theorem itself is not among them: the pinned Mathlib contains it, as $\pi(x)\sim x/\log x$, and the note on A056737 and A382485 derives from it, in Lean, the form $\sum_{p\le x}p\sim x^2/(2\log x)$ that it needs.)\sim x$; the partial summation to the prime-sum form has not yet been done.) Each enters the Lean development as a named proposition (a \texttt{def} of type \texttt{Prop}), never as an axiom, and each theorem that uses it takes it as an explicit argument. Thus the Lean statement of every main theorem displays exactly what it depends on.
 
 \emph{Finite ranges.} Where an analytic estimate only applies from some point on, the remaining finite range is handled by a program written in Lean together with a proof that its output implies the statement (a sound checker). Its evaluation is done by \texttt{native\_decide}, which trusts the Lean compiler; these uses are listed in each note. Some small ranges are checked by the kernel (\texttt{decide}); others, as in A062854 and A127925, also use \texttt{native\_decide}.
 

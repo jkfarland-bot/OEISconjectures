@@ -25,12 +25,12 @@
 \author{Joseph S. Farland}
 \address{Independent researcher}
 \urladdr{https://orcid.org/0009-0007-6809-804X}
-\date{26 December 2026}
+\date{27 December 2026}
 \subjclass[2020]{11N37, 11N05}
 \keywords{average order, divisors near the square root, Riemann zeta function, OEIS, Lean, formal verification}
 \begin{document}
 \begin{abstract}
-Let $d(n)$ be the largest divisor of $n$ with $d(n)^2\le n$. OEIS A056737 is $n/d(n)-d(n)$ and OEIS A382485 is $\lceil n/d(n)^2\rceil$. C.~Tooth conjectured in 2025 that these have average order $k\,n/\log n$ with $k\approx1.7$ and $k\approx1.2$. We show that $k=\zeta(2)=\pi^2/6$ and $k=\zeta(3)$ respectively, assuming the prime number theorem in the form $\sum_{p\le x}p\sim x^2/(2\log x)$. The proofs are formalized in Lean~4.
+Let $d(n)$ be the largest divisor of $n$ with $d(n)^2\le n$. OEIS A056737 is $n/d(n)-d(n)$ and OEIS A382485 is $\lceil n/d(n)^2\rceil$. C.~Tooth conjectured in 2025 that these have average order $k\,n/\log n$ with $k\approx1.7$ and $k\approx1.2$. We show that $k=\zeta(2)=\pi^2/6$ and $k=\zeta(3)$ respectively. The analytic input is the prime number theorem, which we use in the form $\sum_{p\le x}p\sim x^2/(2\log x)$. The proofs, including the deduction of this form from the prime number theorem in Mathlib, are formalized in Lean~4 with no hypotheses beyond Lean's standard axioms.
 \end{abstract}
 \maketitle
 
@@ -41,12 +41,15 @@ For $n\ge1$ let $d(n)$ be the largest divisor of $n$ with $d(n)^2\le n$, and $e(
 \item A382485~\cite{A382485}: $a_2(n)=\lceil n/d(n)^2\rceil=\lceil e(n)/d(n)\rceil$.
 \end{itemize}
 Both entries record a conjecture of C.~Tooth (March 2025): $a_i(n)$ has average order $k_i\,n/\log n$, with $k_1\approx1.7$ and $k_2\approx1.2$. We determine the constants. In the form $\sum_{n\le N}a(n)\sim k\,N^2/(2\log N)$ (which is what ``average order $kn/\log n$'' means), we prove:
-\begin{theorem}\label{thm:main} Assume Hypothesis~\ref{hyp:PNT}. Then, as $N\to\infty$,
+\begin{theorem}\label{thm:main} As $N\to\infty$,
 \[ \sum_{n\le N}a_1(n)\sim\zeta(2)\,\frac{N^2}{2\log N},\qquad \sum_{n\le N}a_2(n)\sim\zeta(3)\,\frac{N^2}{2\log N}. \]
 \end{theorem}
 So $k_1=\pi^2/6=1.6449\ldots$ and $k_2=\zeta(3)=1.2020\ldots$, consistent with the numerical values in the entries.
-\begin{hypothesis}[prime number theorem, prime-sum form]\label{hyp:PNT} $S(x)=\sum_{p\le x}p$ satisfies $S(x)\sim x^2/(2\log x)$ as $x\to\infty$. \end{hypothesis}
-This follows from the prime number theorem by partial summation. The pinned Mathlib contains the prime number theorem (as $\theta(x)\sim x$ and $\pi(x)\sim x/\log x$), but the partial-summation step to the prime-sum form has not yet been formalized, so the prime-sum form is kept as a named hypothesis.
+The analytic input is the following classical consequence of the prime number theorem.
+\begin{proposition}[prime number theorem, prime-sum form]\label{prop:PNT} $S(x)=\sum_{p\le x}p$ satisfies $S(x)\sim x^2/(2\log x)$ as $x\to\infty$. \end{proposition}
+\begin{proof} We use $\pi(x)\sim x/\log x$, which is in Mathlib. For fixed $c>0$ this gives $\pi(cx)\log x/x\to c$, since $\log(cx)\sim\log x$. Fix $K\ge1$ and cut $(0,x]$ into the blocks $(jx/K,(j+1)x/K]$, $0\le j<K$. A prime in the $j$th block lies between the block's endpoints, so with $\Delta_j=\pi((j+1)x/K)-\pi(jx/K)$,
+\[ \sum_{j<K}\frac{jx}{K}\,\Delta_j\ \le\ S(x)\ \le\ \sum_{j<K}\frac{(j+1)x}{K}\,\Delta_j. \]
+Multiply by $2\log x/x^2$. Each $\Delta_j\log x/x$ tends to $1/K$, so the two sides tend to $\sum_{j<K}2j/K^2=1-1/K$ and $\sum_{j<K}2(j+1)/K^2=1+1/K$. Hence $\liminf$ and $\limsup$ of $S(x)\cdot2\log x/x^2$ lie in $[1-1/K,1+1/K]$ for every $K$. \end{proof}
 
 \section{Proof}
 Write $d=d(n)$ and $e=e(n)$.
@@ -58,21 +61,20 @@ Write $d=d(n)$ and $e=e(n)$.
 \[ \sum_{n\le N}a_1(n)\approx\sum_{c\ge1}\ \sum_{c<p\le N/c}(p-c),\qquad \sum_{n\le N}a_2(n)\approx\sum_{c\ge1}\ \sum_{c<p\le N/c}\Bigl\lceil\frac pc\Bigr\rceil. \]
 Since $c<p\le N/c$, only $c<\sqrt N$ occur. The terms $-c$ and the rounding $\lceil p/c\rceil-p/c\in[0,1)$ contribute $O\bigl(\sum_{c<\sqrt N}c\,\pi(N/c)\bigr)=O(N^{3/2})$ and $O(N\log N)$ respectively. The main terms are $\sum_{c<\sqrt N} c^{-\beta}S(N/c)$ with $\beta=0$ and $\beta=1$ (the lower limit $p>c$ removes $O(c^2)$ for each $c$, which sums to $O(N^{3/2})$).
 
-\emph{Summation over $c$.} Fix $C$. For each $c\le C$, Hypothesis~\ref{hyp:PNT} gives $S(N/c)\sim (N/c)^2/(2\log N)$, since $\log(N/c)\sim\log N$. So $\sum_{c\le C}c^{-\beta}S(N/c)\sim\bigl(\sum_{c\le C}c^{-2-\beta}\bigr)N^2/(2\log N)$. For the tail $C<c<\sqrt N$ we have $N/c>\sqrt N$, so Hypothesis~\ref{hyp:PNT} gives $S(N/c)\ll (N/c)^2/\log(N/c)\le 2(N/c)^2/\log N$ uniformly, and therefore $\sum_{C<c<\sqrt N}c^{-\beta}S(N/c)\ll C^{-1}N^2/\log N$. Letting $N\to\infty$ and then $C\to\infty$ gives the constants $\sum_c c^{-2}=\zeta(2)$ and $\sum_c c^{-3}=\zeta(3)$. \qed
+\emph{Summation over $c$.} Fix $C$. For each $c\le C$, Proposition~\ref{prop:PNT} gives $S(N/c)\sim (N/c)^2/(2\log N)$, since $\log(N/c)\sim\log N$. So $\sum_{c\le C}c^{-\beta}S(N/c)\sim\bigl(\sum_{c\le C}c^{-2-\beta}\bigr)N^2/(2\log N)$. For the tail $C<c<\sqrt N$ we have $N/c>\sqrt N$, so Proposition~\ref{prop:PNT} gives $S(N/c)\ll (N/c)^2/\log(N/c)\le 2(N/c)^2/\log N$ uniformly, and therefore $\sum_{C<c<\sqrt N}c^{-\beta}S(N/c)\ll C^{-1}N^2/\log N$. Letting $N\to\infty$ and then $C\to\infty$ gives the constants $\sum_c c^{-2}=\zeta(2)$ and $\sum_c c^{-3}=\zeta(3)$. \qed
 
 \begin{remark} The proof shows that the dominant $n$ are those of the form $cp$ with $c$ bounded and $p$ prime. The same argument applies to $g(n)=e(n)\,\psi(d(n))$ for any bounded $\psi\ge0$, giving average order $\bigl(\sum_c\psi(c)c^{-2}\bigr)\,n/\log n$; $a_1$ and $a_2$ are of this form up to lower-order terms, with $\psi(c)=1$ and $\psi(c)=1/c$. This general form is not formalized. \end{remark}
 
 \section{Formal verification}\label{sec:lean}
-The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A056737.lean}. The main theorems are \texttt{a056737\_average} (limit $\pi^2/6$) and \texttt{a382485\_average} (limit $\sum_{c\ge1}c^{-3}$, identified with $\zeta(3)$ by \texttt{tsum\_eq\_zeta\_three}), both in namespace \texttt{A056737}; the dichotomy is \texttt{dichotomy}. A data check against the first terms of A056737 is included (by \texttt{decide +kernel}).
+The results of this note are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (Lean \texttt{v4.38.0-rc2}, Mathlib commit \texttt{e7d43ba}) in the repository~\cite{Repo}, file \texttt{OEISConjectures/A056737.lean}. The main theorems are \texttt{a056737\_average} (limit $\pi^2/6$) and \texttt{a382485\_average} (limit $\sum_{c\ge1}c^{-3}$, identified with $\zeta(3)$ by \texttt{tsum\_eq\_zeta\_three}), both in namespace \texttt{A056737}; the dichotomy is \texttt{dichotomy}, and Proposition~\ref{prop:PNT} is \texttt{primeSumPNT}, proved from Mathlib's \texttt{Nat.isEquivalent\_primeCounting} by the block squeeze above. A data check against the first terms of A056737 is included (by \texttt{decide +kernel}).
 
-The proof uses the following published estimate. It is stated in Lean as a named hypothesis of type \texttt{Prop}, never as an axiom, so every theorem that relies on it carries it as an explicit assumption.
-\begin{itemize}\item \texttt{PrimeSumPNT}: $S(x)/(x^2/(2\log x))\to1$ as $x\to\infty$ through the reals (Hypothesis~\ref{hyp:PNT}).\end{itemize}
+The formal proof uses no hypotheses.
 
-\noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) and the named hypothesis.
+\noindent\emph{Trust base.} Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 The command \texttt{\#print axioms} confirms this. The repository builds with \texttt{lake build}, contains no \texttt{sorry}, and is checked by continuous integration.
 
 \section*{Statement on the use of AI}
-The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean, relative to the hypotheses stated in Section~\ref{sec:lean}. The Lean kernel checks every step.
+The proof in this note was found, and the note and its Lean formalization were written, with substantial assistance from Claude, an AI system developed by Anthropic. The author takes responsibility for the content. The correctness of the main results does not rest on the AI system: it is checked mechanically by Lean. The Lean kernel checks every step.
 
 \nocite{OEIS}
 \begin{thebibliography}{99}
