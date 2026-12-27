@@ -28,7 +28,7 @@ COMMON_REFS = r"""
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
 \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of CPP 2020, ACM, 2020, 367--381.
-\bibitem{Repo} J.~S.~Farland, \emph{OEISconjectures: Lean formalizations of settled OEIS conjectures}, \url{""" + REPO + r"""}.
+\bibitem{Repo} J.~S.~Farland, \emph{OEISconjectures: Lean formalizations of settled OEIS conjectures}, \url{""" + REPO + r"""}, commit \texttt{e5d26b0} (27 December 2026).
 """
 def lean_section(p):
     hyps = p.get("hyps", "")
@@ -79,7 +79,7 @@ def render(p):
 \author{Joseph S. Farland}
 \address{Independent researcher}
 \urladdr{https://orcid.org/0009-0007-6809-804X}
-\date{""" + p.get("date", "26 December 2026") + r"""}
+\date{""" + p.get("date", "27 December 2026") + r"""}
 \subjclass[2020]{""" + p["msc"] + r"""}
 \keywords{""" + p["kw"] + r""", OEIS, Lean, formal verification}
 \begin{document}
