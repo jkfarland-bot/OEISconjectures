@@ -42,6 +42,10 @@ All conjectures from the project notes are now in the table.
   stated as a named `Prop` and passed as an explicit hypothesis. It is never added as an axiom.
 * Large finite checks use `native_decide` on a checker that is proved sound in Lean; this is listed per theorem.
 
+## Citation
+
+Software v1.0.0 is archived on Zenodo: doi [10.5281/zenodo.25704921](https://doi.org/10.5281/zenodo.25704921) (all versions: [10.5281/zenodo.25704920](https://doi.org/10.5281/zenodo.25704920)).
+
 ## Build
 
 Lean `v4.38.0-rc2` with Mathlib `e7d43ba` (same pins as the project's other Lean repositories):
