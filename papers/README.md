@@ -1,5 +1,7 @@
 # Companion papers
 
+Published on Zenodo as a preprint: doi [10.5281/zenodo.25705516](https://doi.org/10.5281/zenodo.25705516) (v1.0; all versions [10.5281/zenodo.25705515](https://doi.org/10.5281/zenodo.25705515)).
+
 One short note per settled conjecture, plus `00_Overview` (which has a table of all results). Each note states the conjecture, gives the proof, and points to its Lean file in `OEISConjectures/`.
 
 - `*.tex`, `*.pdf`: the notes. Each one compiles on its own with `pdflatex` (run it twice).
