@@ -46,6 +46,8 @@ All conjectures from the project notes are now in the table.
 
 Software v1.0.0 is archived on Zenodo: doi [10.5281/zenodo.25704921](https://doi.org/10.5281/zenodo.25704921) (all versions: [10.5281/zenodo.25704920](https://doi.org/10.5281/zenodo.25704920)).
 
+The companion notes in [`papers/`](papers/) are published as a preprint on Zenodo: doi [10.5281/zenodo.25705516](https://doi.org/10.5281/zenodo.25705516) (v1.0; all versions: [10.5281/zenodo.25705515](https://doi.org/10.5281/zenodo.25705515)).
+
 ## Build
 
 Lean `v4.38.0-rc2` with Mathlib `e7d43ba` (same pins as the project's other Lean repositories):
