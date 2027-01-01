@@ -15,7 +15,7 @@ finite computation into a proof of such a recurrence for every `n`.
   and every vertical neighbour pair adjacent.
 * `count k adj n = Nat.card {A // Good adj A}`: the OEIS quantity.
 * `hvec adj n r`: the number of good `(n+1)`-row arrays whose first row is `r`. It satisfies
-  `hvec (n+1) = step (hvec n)` for the linear map `step` (`hvec_succ`), and
+  `hvec (n+1) = step (hvec n)` for the linear map `step` (by definition), and
   `count (n+1) = ∑ r, hvec n r` (`count_succ_eq_sum`).
 * `recurrence_of_residual`: if the vector residual `hvec (t+D) - ∑ q_j • hvec (t+D-1-j)` vanishes at
   one `t₁`, it vanishes for all `t ≥ t₁` (it is carried along by `step`), so

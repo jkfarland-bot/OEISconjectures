@@ -32,21 +32,24 @@ by the Lean kernel. Nothing here has been submitted to the OEIS yet.
 | [A379288](https://oeis.org/A379288) | Pol's 2-dense sublist conjectures: A379288 Conj. 2, 3, 4; A239657 (with Sylvester's classical theorem); A243982, A237271 Conj. 2–3, A239663 Conj. 3–4 follow with Hoft's unformalized proof of A379288 Conj. 1 | `A379288.lean` | `heads_eq_row`, `conj4`, `a239657`, `a243982` | proved, standard axioms (the Hoft-dependent part is not formalized) |
 | [A382485](https://oeis.org/A382485) | Tooth: average order `k n / log n` with `k ≈ 1.2`; here `k = ζ(3)` | `A056737.lean` | `A056737.a382485_average` | proved, standard axioms |
 | [A394399](https://oeis.org/A394399) | twin-prime averages with `gcd(k, σ(k)) = 3` are `2m²` | `A394399.lean` | `A394399.twice_square` | proved, standard axioms |
-| [A223249](https://oeis.org/A223249) | Hardin: `a(n) = 5*a(n-1) - 2*a(n-2).` (n X 2 graph-colouring arrays) | `Hardin/A223249.lean` | `A223249.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
-| [A223373](https://oeis.org/A223373) | Hardin: `a(n) = 7*a(n-1) - 4*a(n-2).` (n X 2 graph-colouring arrays) | `Hardin/A223373.lean` | `A223373.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
 | [A223211](https://oeis.org/A223211) | Hardin: `a(n) = 2*a(n-1) + 4*a(n-2)` (n X 1 graph-colouring arrays) | `Hardin/A223211.lean` | `A223211.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
-| [A223240](https://oeis.org/A223240) | Hardin: `a(n) = a(n-1) + 6*a(n-2).` (n X 1 graph-colouring arrays) | `Hardin/A223240.lean` | `A223240.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
-| [A223241](https://oeis.org/A223241) | Hardin: `a(n) = 7*a(n-1) - 4*a(n-2).` (n X 2 graph-colouring arrays) | `Hardin/A223241.lean` | `A223241.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
-| [A223250](https://oeis.org/A223250) | Hardin: `a(n) = 2*a(n-1) +75*a(n-2) -126*a(n-3) -70*a(n-4) +48*a(n-5).` (n X 3 graph-colouring arrays) | `Hardin/A223250.lean` | `A223250.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
-| [A223290](https://oeis.org/A223290) | Hardin: `a(n) = a(n-1) + 8*a(n-2).` (n X 1 graph-colouring arrays) | `Hardin/A223290.lean` | `A223290.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
-| [A223291](https://oeis.org/A223291) | Hardin: `a(n) = 9*a(n-1) - 6*a(n-2).` (n X 2 graph-colouring arrays) | `Hardin/A223291.lean` | `A223291.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
-| [A223299](https://oeis.org/A223299) | Hardin: `a(n) = 11*a(n-1) - 12*a(n-2).` (n X 2 graph-colouring arrays) | `Hardin/A223299.lean` | `A223299.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
-| [A223337](https://oeis.org/A223337) | Hardin: `a(n) = 4*a(n-1) + 4*a(n-2) - 8*a(n-3).` (n X 1 graph-colouring arrays) | `Hardin/A223337.lean` | `A223337.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
-| [A223363](https://oeis.org/A223363) | Hardin: `a(n)` (n X 1 graph-colouring arrays) | `Hardin/A223363.lean` | `A223363.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
-| [A223395](https://oeis.org/A223395) | Hardin: `a(n) = 3*a(n-1) + 2*a(n-2) - 4*a(n-3).` (n X 1 graph-colouring arrays) | `Hardin/A223395.lean` | `A223395.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
-| [A223408](https://oeis.org/A223408) | Hardin: `a(n) = 9*a(n-2) - 12*a(n-4) + 4*a(n-6).` (n X 1 graph-colouring arrays) | `Hardin/A223408.lean` | `A223408.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
-| [A223409](https://oeis.org/A223409) | Hardin: `a(n) = 9*a(n-1) - 17*a(n-2) - 10*a(n-3) + 26*a(n-4) + 10*a(n-5).` (n X 2 graph-colouring arrays) | `Hardin/A223409.lean` | `A223409.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
-| [A223425](https://oeis.org/A223425) | Hardin: `a(n) = 14*a(n-2) - 49*a(n-4) + 49*a(n-6) for n>7.` (n X 1 graph-colouring arrays) | `Hardin/A223425.lean` | `A223425.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
+| [A223212](https://oeis.org/A223212) | Hardin: `a(n) = 6*a(n-1) +9*a(n-2)` (n X 2 graph-colouring arrays) | `Hardin/A223212.lean` | `A223212.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
+| [A223240](https://oeis.org/A223240) | Hardin: `a(n) = a(n-1) + 6*a(n-2)` (n X 1 graph-colouring arrays) | `Hardin/A223240.lean` | `A223240.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
+| [A223241](https://oeis.org/A223241) | Hardin: `a(n) = 7*a(n-1) - 4*a(n-2)` (n X 2 graph-colouring arrays) | `Hardin/A223241.lean` | `A223241.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
+| [A223249](https://oeis.org/A223249) | Hardin: `a(n) = 5*a(n-1) - 2*a(n-2)` (n X 2 graph-colouring arrays) | `Hardin/A223249.lean` | `A223249.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
+| [A223250](https://oeis.org/A223250) | Hardin: `a(n) = 2*a(n-1) +75*a(n-2) -126*a(n-3) -70*a(n-4) +48*a(n-5)` (n X 3 graph-colouring arrays) | `Hardin/A223250.lean` | `A223250.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
+| [A223290](https://oeis.org/A223290) | Hardin: `a(n) = a(n-1) + 8*a(n-2)` (n X 1 graph-colouring arrays) | `Hardin/A223290.lean` | `A223290.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
+| [A223291](https://oeis.org/A223291) | Hardin: `a(n) = 9*a(n-1) - 6*a(n-2)` (n X 2 graph-colouring arrays) | `Hardin/A223291.lean` | `A223291.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
+| [A223299](https://oeis.org/A223299) | Hardin: `a(n) = 11*a(n-1) - 12*a(n-2)` (n X 2 graph-colouring arrays) | `Hardin/A223299.lean` | `A223299.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
+| [A223337](https://oeis.org/A223337) | Hardin: `a(n) = 4*a(n-1) + 4*a(n-2) - 8*a(n-3)` (n X 1 graph-colouring arrays) | `Hardin/A223337.lean` | `A223337.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
+| [A223363](https://oeis.org/A223363) | Hardin: `a(n) = 6*a(n-1) - 4*a(n-2) - 8*a(n-3)` (n X 1 graph-colouring arrays) | `Hardin/A223363.lean` | `A223363.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
+| [A223372](https://oeis.org/A223372) | Hardin: `a(n) = 8*a(n-2) for n>3` (n X 1 graph-colouring arrays) | `Hardin/A223372.lean` | `A223372.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
+| [A223373](https://oeis.org/A223373) | Hardin: `a(n) = 7*a(n-1) - 4*a(n-2)` (n X 2 graph-colouring arrays) | `Hardin/A223373.lean` | `A223373.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
+| [A223395](https://oeis.org/A223395) | Hardin: `a(n) = 3*a(n-1) + 2*a(n-2) - 4*a(n-3)` (n X 1 graph-colouring arrays) | `Hardin/A223395.lean` | `A223395.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
+| [A223408](https://oeis.org/A223408) | Hardin: `a(n) = 9*a(n-2) - 12*a(n-4) + 4*a(n-6)` (n X 1 graph-colouring arrays) | `Hardin/A223408.lean` | `A223408.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
+| [A223409](https://oeis.org/A223409) | Hardin: `a(n) = 9*a(n-1) - 17*a(n-2) - 10*a(n-3) + 26*a(n-4) + 10*a(n-5)` (n X 2 graph-colouring arrays) | `Hardin/A223409.lean` | `A223409.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
+| [A223417](https://oeis.org/A223417) | Hardin: `a(n) = 4*a(n-2) for n>3` (n X 1 graph-colouring arrays) | `Hardin/A223417.lean` | `A223417.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
+| [A223425](https://oeis.org/A223425) | Hardin: `a(n) = 14*a(n-2) - 49*a(n-4) + 49*a(n-6) for n>7` (n X 1 graph-colouring arrays) | `Hardin/A223425.lean` | `A223425.a_rec` | proved, standard axioms + one `native_decide` (`cert_ok`) |
 
 All conjectures from the project notes are now in the table.
 
@@ -57,8 +60,9 @@ whose horizontal and vertical neighbours are adjacent in a graph: the vector of 
 moved by a linear step, so if the conjectured recurrence holds for the whole vector at one index it
 holds at every later index (`Hardin.recurrence_of_residual`, standard axioms). Each entry file
 checks that one vector residual by `native_decide` on a memoised computation proved equal to it,
-and checks its first six terms against the entry (`a_values`). Pilot of 15 entries; the project's
-pipeline has 125 such recurrences proved outside Lean.
+and checks its first six terms against the entry (`a_values`). Pilot of 18 entries (all proved
+graph-colouring entries with at most 130 candidate rows); the project's pipeline has 125 such
+recurrences proved outside Lean.
 
 ## Conventions
 

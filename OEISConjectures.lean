@@ -34,3 +34,6 @@ import OEISConjectures.Hardin.A223395
 import OEISConjectures.Hardin.A223408
 import OEISConjectures.Hardin.A223409
 import OEISConjectures.Hardin.A223425
+import OEISConjectures.Hardin.A223212
+import OEISConjectures.Hardin.A223372
+import OEISConjectures.Hardin.A223417
